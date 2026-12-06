@@ -20,7 +20,7 @@ FreeBSDには、セキュリティイベント監査の機能が含まれてい�
 
 * UNIXとFreeBSDの基本を理解していること（[FreeBSDの基本](03-basics.md#basics)）
 * カーネルの設定とコンパイルの基本に慣れていること（[FreeBSDカーネルの設定](09-kernelconfig.md#kernelconfig)）
-* セキュリティと、それがFreeBSDにどう関わるかをある程度知っていること（[セキュリティ](https://docs.freebsd.org/en/books/handbook/security/#security)）
+* セキュリティと、それがFreeBSDにどう関わるかをある程度知っていること（[セキュリティ](15-security.md#security)）
 
 > **警告**: 監査機能には、既知の制限があります。セキュリティに関わるすべてのシステムイベントを監査できるわけではありません。また、Xorgベースのディスプレイマネージャーやサードパーティ製のデーモンなど、一部のログイン機構は、利用者のログインセッションに対して監査を正しく設定しません。
 >

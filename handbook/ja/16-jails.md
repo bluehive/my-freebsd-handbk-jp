@@ -235,7 +235,7 @@ jail を起動する前に、ホストが現在何を待ち受けているかを
 * `sshd(8)`: `/etc/ssh/sshd_config` の `ListenAddress` をデフォルトのワイルドカードのままにせず、ホストのアドレスに固定します。
 * `ntpd(8)` と `sendmail(8)`: それぞれの設定を通じて、ホスト自身のアドレスだけにバインドするよう設定します。
 
-jail が使用できるアドレスをファイアウォールレベルで制御するには、[英語 Handbook の「Firewalls」章](https://docs.freebsd.org/en/books/handbook/firewalls/) を参照してください。
+jail が使用できるアドレスをファイアウォールレベルで制御するには、[「ファイアウォール」章](34-firewalls.md) を参照してください。
 
 <a id="host-configuration-directories"></a>
 ### Jail ディレクトリツリーのセットアップ
@@ -320,7 +320,7 @@ jailname {
 - `ip6.addr`: jail に割り当てる IPv6 アドレス 1 つ、またはカンマ区切りのアドレス一覧。`ip6` も `ip4` と同じく `new`、`inherit`、`disable` を取り、`ip6.saddrsel` と `ip6.nosaddrsel` で送信元アドレスの選択を制御します。IPv4 のみの jail では `ip6 = disable`、IPv6 のみの jail では `ip4 = disable` を使用します。
 - `interface`: jail の IP アドレスを追加するネットワークインターフェース。通常はホストのインターフェースです。
 
-> **注:** jail には仮想コンソールがありません。`init(8)` と `getty(8)` は jail 内で動作しないため、対話的に接続するコンソールはありません。`exec.consolelog` が記録するのは `exec.*` コマンドの標準出力と標準エラー出力、すなわち `/etc/rc` と `/etc/rc.shutdown` スクリプトの出力です。対話的な操作には [jail へのアクセス](https://docs.freebsd.org/en/books/handbook/jails/#access-jail)で説明する `jexec(8)`、または jail 内で動作させた `sshd(8)` を使います。jail 内のデーモンがその後に出力するログは、jail 自身の syslog に送られます。
+> **注:** jail には仮想コンソールがありません。`init(8)` と `getty(8)` は jail 内で動作しないため、対話的に接続するコンソールはありません。`exec.consolelog` が記録するのは `exec.*` コマンドの標準出力と標準エラー出力、すなわち `/etc/rc` と `/etc/rc.shutdown` スクリプトの出力です。対話的な操作には [jail へのアクセス](#access-jail)で説明する `jexec(8)`、または jail 内で動作させた `sshd(8)` を使います。jail 内のデーモンがその後に出力するログは、jail 自身の syslog に送られます。
 
 > **ヒント:** `exec.consolelog` のファイルは制限なく増大します。`newsyslog(8)` でローテーションするため、たとえば `/etc/newsyslog.conf.d/jail` に次の glob エントリを追加します。
 ```text
@@ -520,7 +520,7 @@ FreeBSD 15.0 からはベースシステムもパッケージとして公開さ�
 # make distribution DESTDIR=/usr/local/jails/containers/classic
 ```
 
-`make distribution` は jail の `/etc` にデフォルト設定を入れるため、初期構築時に一度だけ実行します。更新時に繰り返すと jail 内の設定を上書きします。ソースから更新する場合はホストと同じ順序で、同じ `DESTDIR` を指定した `installworld`、jail のルートを指定した `etcupdate -D` による設定のマージ、同じ `DESTDIR` での `make delete-old delete-old-libs` による古いファイル・ライブラリの削除を行います。`freebsd-update(8)` は使いません。全手順は[ソースからの FreeBSD の更新](https://docs.freebsd.org/en/books/handbook/cutting-edge/#makeworld)を参照してください。
+`make distribution` は jail の `/etc` にデフォルト設定を入れるため、初期構築時に一度だけ実行します。更新時に繰り返すと jail 内の設定を上書きします。ソースから更新する場合はホストと同じ順序で、同じ `DESTDIR` を指定した `installworld`、jail のルートを指定した `etcupdate -D` による設定のマージ、同じ `DESTDIR` での `make delete-old delete-old-libs` による古いファイル・ライブラリの削除を行います。`freebsd-update(8)` は使いません。全手順は[ソースからの FreeBSD の更新](27-cutting-edge.md#makeworld)を参照してください。
 
 <a id="classic-jail-clone"></a>
 ### Jail をテンプレートとして複製する
@@ -841,7 +841,7 @@ ifconfig_bridge0="inet 192.168.1.150/24 addm em0 up"
 ifconfig_em0="up"
 ```
 
-詳細は[ネットワークブリッジ](https://docs.freebsd.org/en/books/handbook/advanced-networking/#network-bridging)を参照してください。
+詳細は[ネットワークブリッジ](35-advanced-networking.md#network-bridging)を参照してください。
 
 次に [クラシック Jail](#classic-jail) または [Thin Jail](#thin-jail) の手順で jail を作成します。変わるのは `/etc/jail.conf` の設定です。ここではルートを `/usr/local/jails/containers/vnet` とします。
 
@@ -889,7 +889,7 @@ vnet {
 
 `vnet.interface` は、jail 作成後に `jail(8)` が jail のスタックへ移すインターフェースを指定します。ここでは epair の jail 側 `${epair}b` です。jail の実行中はホスト側から消え、停止すると自動的にホストへ戻ります。物理 NIC や SR-IOV の仮想機能も同様に渡せるため、ブリッジや epair を使わない専用ネットワークも構成できます。
 
-`devfs_ruleset = 5` は `/etc/defaults/devfs.rules` の `devfsrules_jail_vnet` を適用し、標準 jail 用ルールセットに `/dev/pf` を追加します。そのため jail 内の `pf_enable="YES"` と独自の `pf.conf` で、ホストとは独立した `pf(4)` を利用できます。[Devfs ルールセット](#jail-conf-devfs)と[ファイアウォール](https://docs.freebsd.org/en/books/handbook/firewalls/)を参照してください。
+`devfs_ruleset = 5` は `/etc/defaults/devfs.rules` の `devfsrules_jail_vnet` を適用し、標準 jail 用ルールセットに `/dev/pf` を追加します。そのため jail 内の `pf_enable="YES"` と独自の `pf.conf` で、ホストとは独立した `pf(4)` を利用できます。[Devfs ルールセット](#jail-conf-devfs)と[ファイアウォール](34-firewalls.md)を参照してください。
 
 <a id="jail-vnet-jib"></a>
 ### jib による VNET ネットワークの自動化
@@ -941,7 +941,7 @@ add path 'bpf*' unhide
 <a id="creating-linux-jail"></a>
 ## Linux Jail の作成
 
-FreeBSD は [Linux バイナリ互換機能](https://docs.freebsd.org/en/books/handbook/linuxemu/)と `sysutils/debootstrap` を使い、jail 内で Linux ユーザーランドを実行できます。jail は独自のカーネルを持たず、ホストのカーネルを使うため、ホスト側で Linux バイナリ互換機能を有効にする必要があります。
+FreeBSD は [Linux バイナリ互換機能](11-linuxemu.md)と `sysutils/debootstrap` を使い、jail 内で Linux ユーザーランドを実行できます。jail は独自のカーネルを持たず、ホストのカーネルを使うため、ホスト側で Linux バイナリ互換機能を有効にする必要があります。
 
 起動時に Linux ABI を有効にします。
 
@@ -1059,7 +1059,7 @@ Ubuntu 環境へ入ります。
 # jexec ubuntu chroot /compat/ubuntu /bin/bash
 ```
 
-詳細は [Linux バイナリ互換機能](https://docs.freebsd.org/en/books/handbook/linuxemu/)を参照してください。
+詳細は [Linux バイナリ互換機能](11-linuxemu.md)を参照してください。
 
 <a id="jail-nat"></a>
 ## Jail の NAT とポート転送
@@ -1098,7 +1098,7 @@ pf を有効にして起動します。
 
 > **注（保存済み原文の説明）:** FreeBSD 15.0 では OpenBSD 形式のインライン `nat-to` と `rdr-to` 構文が追加され、`pass` や `match` ルールに変換を記述できます。例は `match out on $ext_if from 192.168.0.0/24 to any nat-to ($ext_if)` です。上の従来形式 `nat on`、`rdr on` は 14.x と 15.x の両方で利用できます。
 
-完全なルールセットや `ipfw(8)` による NAT を含む説明は[ファイアウォール](https://docs.freebsd.org/en/books/handbook/firewalls/)を参照してください。
+完全なルールセットや `ipfw(8)` による NAT を含む説明は[ファイアウォール](34-firewalls.md)を参照してください。
 
 <a id="service-jails-config"></a>
 ## Service Jail の設定
@@ -1256,7 +1256,7 @@ jail の破棄は、停止してディレクトリと jail.conf のエントリ�
 # pkg -j classic install nginx-lite
 ```
 
-詳細は[アプリケーションのインストール: Packages と Ports](https://docs.freebsd.org/en/books/handbook/ports/)を参照してください。
+詳細は[アプリケーションのインストール: Packages と Ports](04-ports.md)を参照してください。
 
 <a id="jail-services-host"></a>
 ### ホストから jail 内のサービスを管理する
@@ -1375,7 +1375,7 @@ jail はおおむね自己完結しているため、バックアップや別ホ
 # zfs send -R zroot/jails/containers/classic@migrate | ssh newhost zfs receive zroot/jails/containers/classic
 ```
 
-増分転送を含む `zfs-send(8)` と `zfs-receive(8)` の詳細は [ZFS のレプリケーション](https://docs.freebsd.org/en/books/handbook/zfs/#zfs-zfs-send)を参照してください。
+増分転送を含む `zfs-send(8)` と `zfs-receive(8)` の詳細は [ZFS のレプリケーション](23-zfs.md#zfs-zfs-send)を参照してください。
 
 UFS 上では、所有者・アクセス権・ファイルフラグを保持するため `tar(1)` の `-p` を使います。
 
@@ -1448,7 +1448,7 @@ OpenZFS では、更新前に jail のデータセットのスナップショッ
 # service jail restart classic
 ```
 
-メジャー／マイナーバージョンを上げる場合は、先に[ホストのアップグレード](https://docs.freebsd.org/en/books/handbook/cutting-edge/#freebsdupdate-upgrade)と再起動を完了し、その後 jail を更新します。バージョン間の更新では、新しい jail を作る方が容易な場合もあります。
+メジャー／マイナーバージョンを上げる場合は、先に[ホストのアップグレード](27-cutting-edge.md#freebsdupdate-upgrade)と再起動を完了し、その後 jail を更新します。バージョン間の更新では、新しい jail を作る方が容易な場合もあります。
 
 `classic` を `{rel-latest}-RELEASE` に上げる例です。実際の対象リリースへ置き換え、ホストで実行します。
 
@@ -1507,7 +1507,7 @@ NullFS Thin Jail はシステムディレクトリの大部分を共有するた
 # service jail restart
 ```
 
-メジャー／マイナー更新では、先に[ホストの更新と再起動](https://docs.freebsd.org/en/books/handbook/cutting-edge/#freebsdupdate-upgrade)を済ませます。
+メジャー／マイナー更新では、先に[ホストの更新と再起動](27-cutting-edge.md#freebsdupdate-upgrade)を済ませます。
 
 その結果ホストがテンプレートより新しくなるため、`-b` だけではホストの `uname -r` の新しいバージョンで判定されます。jail 自身のユーザーランドを検出する `-j` とは異なります。テンプレートの実際のリリースを `--currently-running <template-release>` で指定します。
 
@@ -1545,7 +1545,7 @@ jail 内から通常の `pkg upgrade` を実行する方法もあります。
 
 `pkg(8)` は `/etc` 内の設定ファイルとして識別されたファイルを 3 ウェイマージします。自動マージできない場合は新しい版を `<file>.pkgnew` に残し、それまでパッケージ管理されていなかったファイルを引き継ぐ場合は旧版を `<file>.pkgsave` に保存します。更新後に `/etc` を確認し、これらを手動で調整してください。
 
-pkgbase では `pkg(8)` 自身が設定をマージするため、`etcupdate(8)` は実行しません。ホスト側の説明は [FreeBSD の更新とアップグレード](https://docs.freebsd.org/en/books/handbook/cutting-edge/)を参照してください。
+pkgbase では `pkg(8)` 自身が設定をマージするため、`etcupdate(8)` は実行しません。ホスト側の説明は [FreeBSD の更新とアップグレード](27-cutting-edge.md)を参照してください。
 
 <a id="jail-resource-limits"></a>
 ## Jail のリソース制限
@@ -1609,7 +1609,7 @@ jail:classic:memoryuse:deny=2G/jail
 # rctl -r jail:classic
 ```
 
-詳細は Security 章の[リソース制限](https://docs.freebsd.org/en/books/handbook/security/#security-resourcelimits)を参照してください。
+詳細は Security 章の[リソース制限](15-security.md#security-resourcelimits)を参照してください。
 
 <a id="jail-cpu-pinning"></a>
 ### cpuset による CPU 固定
@@ -1750,7 +1750,7 @@ jail のユーザーランドはホストより古くできますが、指定が
 
 jail に ZFS データセットを委任すると、jail 内の root はホスト管理者を介さず、子データセットの作成・スナップショット・クローン・ロールバックを行えます。書き込み可能でスナップショットを利用できる独自ストレージを渡す方法です。
 
-ホストはデータセットの所有を維持し、指定ツリーとその子孫の管理だけを委任します。`jailed` プロパティと `zfs jail` の関係は [ZFS と Jail](https://docs.freebsd.org/en/books/handbook/zfs/#zfs-zfs-jail)を参照してください。
+ホストはデータセットの所有を維持し、指定ツリーとその子孫の管理だけを委任します。`jailed` プロパティと `zfs jail` の関係は [ZFS と Jail](23-zfs.md#zfs-zfs-jail)を参照してください。
 
 <a id="delegating-dataset-manually"></a>
 ### データセットを手動で委任する

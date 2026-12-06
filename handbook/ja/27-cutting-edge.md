@@ -12,7 +12,7 @@ FreeBSDの基本システムを、安全に更新するための考え方と、f
 
 本章では、freebsd-updateやGitによる更新、既知の正常状態との比較、文書の更新、CURRENTとSTABLEの違い、基本システム全体の再構築と再導入を学びます。
 
-事前に[ネットワーク](https://docs.freebsd.org/en/books/handbook/advanced-networking/)と[追加アプリケーションの導入](04-ports.md)を理解してください。ソースの取得・更新にはGitを使います。必要なら `devel/git` のPortまたはパッケージを導入します。
+事前に[ネットワーク](35-advanced-networking.md)と[追加アプリケーションの導入](04-ports.md)を理解してください。ソースの取得・更新にはGitを使います。必要なら `devel/git` のPortまたはパッケージを導入します。
 
 <a id="updating-introduction"></a>
 ## 更新を始める前に
@@ -107,7 +107,7 @@ StrictComponents=yesなら、Componentsを完全な対象一覧と見なし、�
 <a id="freebsdupdate-security-patches"></a>
 ### セキュリティ修正を適用する
 
-[セキュリティ勧告](https://docs.freebsd.org/en/books/handbook/security/#security-advisories)も確認し、修正を取得して適用します。
+[セキュリティ勧告](15-security.md#security-advisories)も確認し、修正を取得して適用します。
 
 ```shell
 # freebsd-update fetch
@@ -272,7 +272,7 @@ GENERIC設定ファイルを改変せず、追加の特別なビルド設定を�
 
 `freebsd-update IDS` は、システムのコマンド、ライブラリ、設定を、既知のリリース情報と比較します。ただし、ローカルに保存する基準情報自身が改ざんされる可能性もあり、**完全な侵入検知システムの代わりではありません。** 原文は `security/snort` のようなIDSとは役割が違うと注意しています。
 
-securelevelや基準情報を読み取り専用に置く方法もありますが、信頼して保管したDVD・外部媒体との比較など、比較元の信頼性を別に確保することが重要です。[バイナリ検証](https://docs.freebsd.org/en/books/handbook/security/#security-ids)も参照してください。
+securelevelや基準情報を読み取り専用に置く方法もありますが、信頼して保管したDVD・外部媒体との比較など、比較元の信頼性を別に確保することが重要です。[バイナリ検証](15-security.md#security-ids)も参照してください。
 
 結果をファイルへ追記する例です。
 
@@ -343,7 +343,7 @@ CURRENTは最新の開発ソースで、進行中・実験中の変更や、次�
 追跡する場合は次を行います。
 
 1. [freebsd-current](https://lists.freebsd.org/subscription/freebsd-current)と[dev-commits-src-main](https://lists.freebsd.org/subscription/dev-commits-src-main)を購読し、重要な通知とコミットの副作用を確認します。全ブランチの変更はdev-commits-src-allを使います。購読は[メーリングリスト](https://lists.freebsd.org/)から行えます。
-2. Gitのmainブランチを取得します。[Gitの利用](https://docs.freebsd.org/en/books/handbook/mirrors/#git)も参照してください。
+2. Gitのmainブランチを取得します。[Gitの利用](A-mirrors.md#git)も参照してください。
 3. 調査だけなら一部のソースでも済みますが、OSを構築するなら全ソースが必要です。`/usr/src/Makefile`、`/usr/src/UPDATING` とメーリングリストを読み、[ソースからの更新](#makeworld)と、必要な中間手順に従います。
 4. 問題や改善案を報告し、可能なら修正コードも提供します。
 
@@ -893,7 +893,7 @@ upgrade: {
 <a id="small-lan"></a>
 ## 複数台を同じソースで更新する
 
-同じバイナリを使うマシン群ごとに、一台でソース取得と構築を行い、残りへNFSで共有すると、容量・回線・CPUの重複を減らせます。[NFS](https://docs.freebsd.org/en/books/handbook/network-servers/#network-nfs)の設定も参照してください。
+同じバイナリを使うマシン群ごとに、一台でソース取得と構築を行い、残りへNFSで共有すると、容量・回線・CPUの重複を減らせます。[NFS](33-network-servers.md#network-nfs)の設定も参照してください。
 
 まず同じユーザーランドを使う**ビルド対象群**を決め、十分なCPUのあるビルド機を選びます。カーネルは各機専用でも構いません。別に、停止や不具合を許容できる試験機を用意します。ビルド機と同一でも構いませんが、検証前に本番へ導入しません。
 

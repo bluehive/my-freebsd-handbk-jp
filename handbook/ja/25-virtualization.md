@@ -3,7 +3,7 @@
 
 本ファイルは、[FreeBSD Handbook（英語）](https://docs.freebsd.org/en/books/handbook/)の「Chapter 25. Virtualization」（既存 TOC ID 24）を、[freebsd/freebsd-doc](https://github.com/freebsd/freebsd-doc) の固定コミット `a39743a3b0535f4498735119317889ea2bdfeb28`（`documentation/content/en/books/handbook/virtualization/_index.adoc`）に基づいて日本語へ意訳したものです。
 
-> **訳注**: 本リポジトリで未翻訳の章への相互参照は、公式 FreeBSD Handbook（英語版）の該当ページへリンクしています。また、掲載されているコマンド例や設定例は原文どおり保持しており、作業中の実機検証は行っていません。
+> **訳注**: 本リポジトリで和訳済みの章への相互参照はリポジトリ内の訳文へ、和訳のない部分への相互参照は、公式 FreeBSD Handbook（英語版）の該当ページへリンクしています。また、掲載されているコマンド例や設定例は原文どおり保持しており、作業中の実機検証は行っていません。
 
 <a id="virtualization-synopsis"></a>
 ## 概要
@@ -26,7 +26,7 @@ PC 向けのこうしたソフトウェアシステムでは、多くの場合�
 
 * [UNIX® と FreeBSD の基本](03-basics.md#basics)を理解していること。
 * [FreeBSD のインストール方法](02-bsdinstall.md#bsdinstall)を知っていること。
-* [ネットワーク接続の設定方法](https://docs.freebsd.org/en/books/handbook/advanced-networking/#advanced-networking)を知っていること。
+* [ネットワーク接続の設定方法](35-advanced-networking.md#advanced-networking)を知っていること。
 * [追加のサードパーティ製ソフトウェアのインストール方法](04-ports.md#ports)を知っていること。
 
 <a id="virtualization-guest-parallelsdesktop"></a>
@@ -105,7 +105,7 @@ debug.acpi.disabled="ged"
 
    最も基本的なネットワーク構成では、DHCP を使って仮想マシンをホスト Mac® と同じローカルエリアネットワークに接続します。
    これは `/etc/rc.conf` に `ifconfig_ed0="DHCP"` を追加することで実現できます。
-   より高度なネットワーク設定については、[高度なネットワーク（Advanced Networking）](https://docs.freebsd.org/en/books/handbook/advanced-networking/#advanced-networking)を参照してください。
+   より高度なネットワーク設定については、[高度なネットワーク（Advanced Networking）](35-advanced-networking.md#advanced-networking)を参照してください。
 
 <a id="virtualization-guest-vmware"></a>
 ## macOS® 用 VMware Fusion 上のゲストとしての FreeBSD
@@ -208,7 +208,7 @@ kern.hz=100
 
    最も基本的なネットワーク構成では、DHCP を使って仮想マシンをホスト Mac® と同じローカルエリアネットワークに接続します。
    これは `/etc/rc.conf` に `ifconfig_em0="DHCP"` を追加することで実現できます。
-   より高度なネットワーク設定については、[高度なネットワーク（Advanced Networking）](https://docs.freebsd.org/en/books/handbook/advanced-networking/#advanced-networking)を参照してください。
+   より高度なネットワーク設定については、[高度なネットワーク（Advanced Networking）](35-advanced-networking.md#advanced-networking)を参照してください。
 
 4. ドライバと open-vm-tools のインストール
 
@@ -1766,7 +1766,7 @@ bhyve {
 ```
 
 この例では、jail のトラフィックを NAT するために `pf` や `ipfw` などのファイアウォールを使用することを前提としています。
-これを実装するための利用可能なオプションの詳細は、[Firewalls](https://docs.freebsd.org/en/books/handbook/firewalls/#firewalls) 章を参照してください。
+これを実装するための利用可能なオプションの詳細は、[Firewalls](34-firewalls.md#firewalls) 章を参照してください。
 
 **例: ブリッジネットワーク接続の使用**
 
@@ -2064,7 +2064,7 @@ Xen パッケージをインストールした後、Dom0 統合に向けてホ�
 もう 1 つのメモリ関連の設定として、`/etc/login.conf` を変更し、`memorylocked` オプションを `unlimited` に設定します。
 そうしないと、DomU ドメインの作成が `Cannot allocate memory` エラーで失敗する場合があります。
 `/etc/login.conf` を変更した後は、`cap_mkdb` を実行してケーパビリティデータベースを更新してください。
-詳細は[リソース制限（Resource Limits）](https://docs.freebsd.org/en/books/handbook/security/#security-resourcelimits)を参照してください。
+詳細は[リソース制限（Resource Limits）](15-security.md#security-resourcelimits)を参照してください。
 
 ```shell
 # sed -i '' -e 's/memorylocked=64K/memorylocked=unlimited/' /etc/login.conf

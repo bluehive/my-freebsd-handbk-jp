@@ -82,7 +82,7 @@ ath_hal(4)               - Atheros Hardware Access Layer (HAL)
 <a id="kernelconfig-config"></a>
 ## カーネル設定ファイルを作る
 
-完全なFreeBSDソースツリーが必要です。`/usr/src` がない、または空なら、[Gitによるソース取得](https://docs.freebsd.org/en/books/handbook/mirrors/#git)を行います。
+完全なFreeBSDソースツリーが必要です。`/usr/src` がない、または空なら、[Gitによるソース取得](A-mirrors.md#git)を行います。
 
 `/usr/src/sys` にはアーキテクチャ別のディレクトリと、共通のコードがあります。各アーキテクチャのconf配下にGENERICがあります。原文はamd64・i386・powerpc・sparc64を例に挙げていますが、実際の対応構成は利用するソース版に従います。
 
@@ -216,4 +216,4 @@ configでは見つからない設定上の問題などが考えられます。�
 
 **カーネルは動くがpsなどが動かない**
 
-カーネルとシステムのユーティリティを異なる版のソースから作ると、psやvmstatなどが動かない場合があります。たとえばRELEASEのシステムへCURRENTのカーネルだけを入れる場合です。[同じソース版からworldを作り直す](https://docs.freebsd.org/en/books/handbook/cutting-edge/#makeworld)必要があります。カーネルとOSの残りを異なる版で運用することは勧められません。
+カーネルとシステムのユーティリティを異なる版のソースから作ると、psやvmstatなどが動かない場合があります。たとえばRELEASEのシステムへCURRENTのカーネルだけを入れる場合です。[同じソース版からworldを作り直す](27-cutting-edge.md#makeworld)必要があります。カーネルとOSの残りを異なる版で運用することは勧められません。

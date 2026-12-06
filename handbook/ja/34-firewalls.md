@@ -3,7 +3,7 @@
 
 本ファイルは、[FreeBSD Handbook（英語）](https://docs.freebsd.org/en/books/handbook/firewalls/)の「Chapter 34. Firewalls」を、[freebsd/freebsd-doc](https://github.com/freebsd/freebsd-doc) の固定コミット `a39743a3b0535f4498735119317889ea2bdfeb28`（`documentation/content/en/books/handbook/firewalls/_index.adoc`）に基づいて日本語へ意訳したものです。
 
-> **訳注**: 原文の AsciiDoc フロントマターおよび文書属性・共有ファイルの `include::` は翻訳対象外とし、本文の節のみを意訳しています。本リポジトリの未翻訳章への相互参照は公式 FreeBSD Handbook（英語版）へリンクしています。また、掲載されているコマンド・設定例・ルールセットの FreeBSD 実機での動作確認および第三者による専門校閲は未実施です。
+> **訳注**: 原文の AsciiDoc フロントマターおよび文書属性・共有ファイルの `include::` は翻訳対象外とし、本文の節のみを意訳しています。本リポジトリで和訳済みの章への相互参照はリポジトリ内の訳文へ、和訳のない部分への相互参照は公式 FreeBSD Handbook（英語版）へリンクしています。また、掲載されているコマンド・設定例・ルールセットの FreeBSD 実機での動作確認および第三者による専門校閲は未実施です。
 
 <a id="firewalls-intro"></a>
 ## 概要

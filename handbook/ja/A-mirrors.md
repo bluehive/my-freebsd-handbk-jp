@@ -206,7 +206,7 @@ GitHub の `doc` および `src` リポジトリではプルリクエストを�
 ### メーリングリスト
 
 FreeBSD プロジェクトにおける Git の一般的な利用方法や質問に関する主要なメーリングリストは [freebsd-git](https://lists.freebsd.org/subscription/freebsd-git) です。
-コミットメッセージ用メーリングリストなどの詳細については、[メーリングリスト（Mailing Lists）](https://docs.freebsd.org/en/books/handbook/eresources/#eresources-mail)の章を参照してください。
+コミットメッセージ用メーリングリストなどの詳細については、[メーリングリスト（Mailing Lists）](C-eresources.md#eresources-mail)の章を参照してください。
 
 <a id="appendix-A-heading-11"></a>
 ### SSH ホスト鍵

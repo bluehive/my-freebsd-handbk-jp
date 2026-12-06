@@ -20,7 +20,7 @@ WINEは要求をその場で変換するため、比較的少ない資源で動�
 - よくある問題と対処の手掛かり。
 - 複数ユーザーが使うFreeBSD環境での注意点。
 
-読む前に、[UNIXとFreeBSDの基本](03-basics.md)、[FreeBSDのインストール](02-bsdinstall.md)、[ネットワーク接続](https://docs.freebsd.org/en/books/handbook/advanced-networking/)、[追加ソフトウェアの導入](04-ports.md)を理解しておくと役立ちます。
+読む前に、[UNIXとFreeBSDの基本](03-basics.md)、[FreeBSDのインストール](02-bsdinstall.md)、[ネットワーク接続](35-advanced-networking.md)、[追加ソフトウェアの導入](04-ports.md)を理解しておくと役立ちます。
 
 **訳注：** 原文には旧来の32ビット版パッケージ構成や開発状況の説明が残っています。以下のパッケージ名・画面・将来計画は固定原文に基づく例として読み、利用するFreeBSDとWINEの版に合わせて確認してください。
 
@@ -81,7 +81,7 @@ WINEのLGPLライセンスの下で、独自製品の中核としてWINEを利�
 目的に応じて、次の方法も検討できます。
 
 - **デュアルブート**：Windowsを直接起動してアプリケーションを使います。FreeBSDを終了して切り替えるため、両方のOSのプログラムを同時に使いたい用途には向きません。
-- **仮想マシン**：QEMU、bhyve、VirtualBoxなどでゲストOSとしてWindowsを動かします。管理ツールで作成・運用しやすくなっていますが、CPU・メモリなどの資源をゲストにも割り当てる必要があります。詳細は[仮想化の章](https://docs.freebsd.org/en/books/handbook/virtualization/)を参照してください。
+- **仮想マシン**：QEMU、bhyve、VirtualBoxなどでゲストOSとしてWindowsを動かします。管理ツールで作成・運用しやすくなっていますが、CPU・メモリなどの資源をゲストにも割り当てる必要があります。詳細は[仮想化の章](25-virtualization.md)を参照してください。
 - **リモート接続**：別のWindowsコンピュータへRDPなどで接続し、その画面を通してプログラムやデータを利用します。VNCも、接続先に対応するサーバがあれば選択肢になります。原文はxrdpをクライアントの例として挙げていますが、[xrdpはRDPサーバ](https://www.xrdp.org/)です。接続する側ではRDPクライアントを使います。
 
 <a id="installing-wine-on-freebsd"></a>

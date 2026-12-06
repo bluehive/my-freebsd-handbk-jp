@@ -1727,7 +1727,7 @@ hastd_enable="YES"
 
 この例の目標は、どちらのノードが故障しても耐えられる堅牢なストレージシステムを構築することです。プライマリノードに障害が発生した場合、セカンダリノードがシームレスに引き継ぎ、ファイルシステムを検査してマウントし、データを 1 ビットも失うことなく運用を継続できるようにします。
 
-この目的を達成するため、IP 層での自動フェイルオーバーを提供する Common Address Redundancy Protocol（CARP）を使用します。CARP を使うと、同じネットワークセグメント上の複数のホストで 1 つの IP アドレスを共有できます。[「Common Address Redundancy Protocol (CARP)」](https://docs.freebsd.org/en/books/handbook/advanced-networking/#carp)の文書に従って、クラスタの両ノードで CARP を設定してください。この例では、各ノードが独自の管理用 IP アドレスに加えて共有 IP アドレス *172.16.0.254* を持つものとします。クラスタのプライマリ HAST ノードは、プライマリ CARP ノードでもなければなりません。
+この目的を達成するため、IP 層での自動フェイルオーバーを提供する Common Address Redundancy Protocol（CARP）を使用します。CARP を使うと、同じネットワークセグメント上の複数のホストで 1 つの IP アドレスを共有できます。[「Common Address Redundancy Protocol (CARP)」](35-advanced-networking.md#carp)の文書に従って、クラスタの両ノードで CARP を設定してください。この例では、各ノードが独自の管理用 IP アドレスに加えて共有 IP アドレス *172.16.0.254* を持つものとします。クラスタのプライマリ HAST ノードは、プライマリ CARP ノードでもなければなりません。
 
 前の節で作成した HAST プールは、ネットワーク上の他のホストへエクスポートできる状態になっています。共有 IP アドレス *172.16.0.254* を使い、NFS や Samba 経由でエクスポートできます。残る未解決の課題は、プライマリノードが故障した際の自動フェイルオーバーだけです。
 
@@ -1863,7 +1863,7 @@ esac
 
 > **ヒント**: この例では標準の UFS ファイルシステムを使用しました。復旧に要する時間を短縮したい場合は、代わりにジャーナリングを有効にした UFS または ZFS ファイルシステムを使用できます。
 
-高可用性ストレージはローカルで使用するだけでなく、[NFS](https://docs.freebsd.org/en/books/handbook/network-servers/#network-nfs)、[iSCSI](https://docs.freebsd.org/en/books/handbook/network-servers/#network-iscsi)、`sshfs(1)`、あるいは Ports のプログラム（たとえば `net/samba419`）を通じてネットワーク上の他のコンピュータへ共有することもできます。
+高可用性ストレージはローカルで使用するだけでなく、[NFS](33-network-servers.md#network-nfs)、[iSCSI](33-network-servers.md#network-iscsi)、`sshfs(1)`、あるいは Ports のプログラム（たとえば `net/samba419`）を通じてネットワーク上の他のコンピュータへ共有することもできます。
 
 追加の例を含むより詳しい情報は、[https://wiki.FreeBSD.org/HAST](https://wiki.FreeBSD.org/HAST) を参照してください。
 

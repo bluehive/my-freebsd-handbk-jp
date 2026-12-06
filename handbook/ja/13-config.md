@@ -267,7 +267,7 @@ Starting background file system checks in 60 seconds.
 <a id="chapter-13-heading-12"></a>
 ### ほかの仕組みでサービスを起動する
 
-`inetd(8)` を通じて起動するサービスもあります。設定方法は[inetdスーパーサーバ](https://docs.freebsd.org/en/books/handbook/network-servers/#network-inetd)を参照してください。
+`inetd(8)` を通じて起動するサービスもあります。設定方法は[inetdスーパーサーバ](33-network-servers.md#network-inetd)を参照してください。
 
 用途によっては `cron(8)` が適する場合もあります。ユーザーcrontabの所有者として実行されるため、一般ユーザーも自分のアプリケーションを管理できます。時刻指定の代わりに `@reboot` を使うと、cronが起動したとき、通常はシステム起動時に実行されます。
 
@@ -964,12 +964,12 @@ hw.acpi.lid_switch_state=S3
 <a id="adding-swap-space"></a>
 ## スワップ領域を追加する
 
-スワップが不足した場合、ディスク上の専用パーティションを追加する方法と、既存ファイルシステム上へスワップファイルを作る方法があります。暗号化の理由や選択肢は[スワップの暗号化](https://docs.freebsd.org/en/books/handbook/disks/#swap-encrypting)を参照してください。
+スワップが不足した場合、ディスク上の専用パーティションを追加する方法と、既存ファイルシステム上へスワップファイルを作る方法があります。暗号化の理由や選択肢は[スワップの暗号化](21-disks.md#swap-encrypting)を参照してください。
 
 <a id="new-drive-swap"></a>
 ### ディスクやパーティションをスワップにする
 
-原文は、既存ディスクの別パーティションより、専用の別ディスクを使うほうが性能上有利と説明しています。実際の効果は媒体や負荷によります。[ディスクの追加](https://docs.freebsd.org/en/books/handbook/disks/#disks-adding)と[パーティション設計](02-bsdinstall.md#configtuning-initial)も参照してください。
+原文は、既存ディスクの別パーティションより、専用の別ディスクを使うほうが性能上有利と説明しています。実際の効果は媒体や負荷によります。[ディスクの追加](21-disks.md#disks-adding)と[パーティション設計](02-bsdinstall.md#configtuning-initial)も参照してください。
 
 **未マウントのパーティションでも、中にデータが残っていることがあります。`swapon` でスワップとして使うとそのデータを破壊します。対象が本当にスワップ用であることを、実行前に確認してください。** 次のデバイス名は原文の例です。
 

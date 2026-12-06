@@ -78,7 +78,7 @@ FreeBSD は、カリフォルニア大学バークレー校 Computer Systems Res
 - **ソフトウェア開発**
   基本システムに C/C++ コンパイラとデバッガ一式が付きます。他言語のサポートは ports / packages 経由で拡充できます。
 
-FreeBSD自体は無償で入手でき、クラウドでも提供されています。クラウドサービスの利用料金とは区別してください。入手方法は[FreeBSDの入手](https://docs.freebsd.org/en/books/handbook/mirrors/)を参照してください。
+FreeBSD自体は無償で入手でき、クラウドでも提供されています。クラウドサービスの利用料金とは区別してください。入手方法は[FreeBSDの入手](A-mirrors.md)を参照してください。
 
 <a id="introduction-nutshell-users"></a>
 ### 誰が FreeBSD を使っているか
@@ -128,7 +128,7 @@ FreeBSD の開発は非常にオープンで柔軟で、世界中の数千人の
 <a id="development-cvs-repository"></a>
 
 **Git リポジトリ**
-長年中心ツリーは CVS で管理され、2008 年 6 月に SVN へ移行しました。ツリー拡大と履歴量により CVS の技術的限界が明らかになったためです。Documentationは2012年5月、Portsは同年7月にSVNへ移行しました。2020 年 12 月に Source と Documentation が Git へ、Ports は 2021 年 4 月に続きました。ソースの入手は[ソースの取得](https://docs.freebsd.org/en/books/handbook/cutting-edge/#synching)、Portsは[Ports Collectionの利用](04-ports.md#ports-using)を参照してください。
+長年中心ツリーは CVS で管理され、2008 年 6 月に SVN へ移行しました。ツリー拡大と履歴量により CVS の技術的限界が明らかになったためです。Documentationは2012年5月、Portsは同年7月にSVNへ移行しました。2020 年 12 月に Source と Documentation が Git へ、Ports は 2021 年 4 月に続きました。ソースの入手は[ソースの取得](27-cutting-edge.md#synching)、Portsは[Ports Collectionの利用](04-ports.md#ports-using)を参照してください。
 
 <a id="development-committers"></a>
 
@@ -149,7 +149,7 @@ Git リポジトリへ push でき、ソースを変更する権限を持つ人�
 サイト: https://freebsdfoundation.org/
 
 **外部の寄稿者**
-最大の開発者層は、フィードバックとバグ修正を絶えず送る利用者自身です。基本システムの開発は [freebsd-hackers](https://lists.freebsd.org/subscription/freebsd-hackers)、追加アプリケーションの移植は [freebsd-ports](https://lists.freebsd.org/subscription/freebsd-ports)、文書は [freebsd-doc](https://lists.freebsd.org/subscription/freebsd-doc) が主な議論の場です。詳しくは[インターネット上の情報源](https://docs.freebsd.org/en/books/handbook/eresources/)を参照してください。
+最大の開発者層は、フィードバックとバグ修正を絶えず送る利用者自身です。基本システムの開発は [freebsd-hackers](https://lists.freebsd.org/subscription/freebsd-hackers)、追加アプリケーションの移植は [freebsd-ports](https://lists.freebsd.org/subscription/freebsd-ports)、文書は [freebsd-doc](https://lists.freebsd.org/subscription/freebsd-doc) が主な議論の場です。詳しくは[インターネット上の情報源](C-eresources.md)を参照してください。
 コード提供だけが貢献ではありません。[Contributing](https://docs.freebsd.org/en/articles/contributing/) を参照してください。
 
 要約すると、開発モデルはゆるい同心円です。中央集権に見える部分は、**利用者が一つのコードベースを追いやすくする**ためであり、寄稿者を締め出すためではありません。安定した OS と、一貫した ports 上の多数のアプリを簡単に入れられることが目的で、その点でよく機能しています。

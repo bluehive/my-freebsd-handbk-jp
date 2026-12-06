@@ -28,7 +28,7 @@ FreeBSDはamd64、ARM、RISC-V、PowerPCなどのアーキテクチャに対応�
 ## インストール前の準備
 
 
-対応ハードウェアであることを確認したら、イメージを取得して起動メディアを作ります。既存OSを使い続けたい場合は、先に[仮想化](https://docs.freebsd.org/en/books/handbook/virtualization/)も検討できます。
+対応ハードウェアであることを確認したら、イメージを取得して起動メディアを作ります。既存OSを使い続けたい場合は、先に[仮想化](25-virtualization.md)も検討できます。
 
 作業を始める前に、次の4項目を確認します。
 
@@ -140,8 +140,8 @@ commit your changes?
 | 項目 | 意味 |
 |---|---|
 | `Boot Multi User` | 通常の起動を続けます。タイマー停止後は `1`、`B`／`b`、`Enter` で進めます。 |
-| `Boot Single User` | 既存システムの修復に使う[シングルユーザーモード](https://docs.freebsd.org/en/books/handbook/boot/#boot-singleuser)。`2` または `S`／`s` で選択します。 |
-| `Escape to loader prompt` | 低レベルの修復コマンドを使う[ローダープロンプト](https://docs.freebsd.org/en/books/handbook/boot/#boot-loader)。`3` または `Esc` で入ります。 |
+| `Boot Single User` | 既存システムの修復に使う[シングルユーザーモード](14-boot.md#boot-singleuser)。`2` または `S`／`s` で選択します。 |
+| `Escape to loader prompt` | 低レベルの修復コマンドを使う[ローダープロンプト](14-boot.md#boot-loader)。`3` または `Esc` で入ります。 |
 | `Reboot` | 再起動します。 |
 | `Cons` | 画面、シリアル、両方（シリアル優先／画面優先）のコンソール方式を選びます。 |
 | `Kernel` | 別のカーネルを読み込みます。 |
@@ -244,7 +244,7 @@ FreeBSD 15.0以降のインストーラーは、従来の配布セットとパ�
 | `kernel-dbg` | カーネルとモジュールのデバッグシンボル。 |
 | `lib32-dbg` | 64ビット環境で32ビットアプリを動かす互換ライブラリのデバッグシンボル。 |
 | `lib32` | 64ビット環境用の32ビット互換ライブラリ。 |
-| `ports` | サードパーティーのソフトウェアの取得・ビルド・導入を自動化するPorts Collection。[PackagesとPorts](https://docs.freebsd.org/en/books/handbook/ports/)で説明します。 |
+| `ports` | サードパーティーのソフトウェアの取得・ビルド・導入を自動化するPorts Collection。[PackagesとPorts](04-ports.md)で説明します。 |
 | `src` | カーネルとユーザーランドの全ソース。通常のアプリ実行には不要ですが、ドライバー・カーネルモジュール・一部PortsのビルドやFreeBSD開発に使います。原文の目安はソースに1GB、システム全体の再ビルドに追加5GBです。 |
 | `tests` | FreeBSD Test Suite。 |
 
@@ -369,7 +369,7 @@ amd64は通常GPT、GPT非対応の古い機種はMBRを選びます。代表的
 
 - `freebsd-boot` または `efi`: FreeBSDの起動コード。
 - `freebsd-ufs`: UFSファイルシステム。
-- `freebsd-zfs`: ZFSファイルシステム。[ZFS章](https://docs.freebsd.org/en/books/handbook/zfs/)を参照。
+- `freebsd-zfs`: ZFSファイルシステム。[ZFS章](23-zfs.md)を参照。
 - `freebsd-swap`: swap領域。
 
 利用できるGPTタイプの詳細は `gpart(8)` にあります。`/`、`/var`、`/tmp`、`/usr` を分ける従来型構成も作れます。RAMに余裕があれば、`/tmp` を後から `tmpfs(5)` として置く方法もあります。
@@ -417,11 +417,11 @@ amd64は通常GPT、GPT非対応の古い機種はMBRを選びます。代表的
 | `Disk Info` | パーティション、機種名、取得できればシリアル番号などを確認します。 |
 | `Pool Name` | プール名。既定は `zroot` です。 |
 | `Force 4K Sectors?` | 4KB境界に整列し、ZFSに4KBセクターを使わせます。既定で有効です。512バイトセクターのディスクでも使え、将来4KBディスクを追加・交換しやすくなります。`Enter` で切り替えます。 |
-| `Encrypt Disks?` | GELI暗号化を使います。`Enter` で切り替え、詳細は[GELIによる暗号化](https://docs.freebsd.org/en/books/handbook/disks/#disks-encrypting-geli)を参照します。 |
+| `Encrypt Disks?` | GELI暗号化を使います。`Enter` で切り替え、詳細は[GELIによる暗号化](21-disks.md#disks-encrypting-geli)を参照します。 |
 | `Partition Scheme` | GPTなどの分割方式。通常はGPTが推奨され、`Enter` で選びます。 |
 | `Swap Size` | swap容量。 |
 | `Mirror Swap?` | swapもミラー化するかを指定します。有効にするとクラッシュダンプが利用できなくなる点に注意します。 |
-| `Encrypt Swap?` | 起動ごとの一時鍵でswapを暗号化し、再起動時に鍵を破棄します。[swap暗号化](https://docs.freebsd.org/en/books/handbook/disks/#swap-encrypting)も参照します。 |
+| `Encrypt Swap?` | 起動ごとの一時鍵でswapを暗号化し、再起動時に鍵を破棄します。[swap暗号化](21-disks.md#swap-encrypting)も参照します。 |
 | `ZFS Pool Options` | プール作成時の追加プロパティ。`zpool-create(8)`・`zpoolprops(7)`を参照します。 |
 
 `T` でプールのタイプとディスクを選びます。
@@ -739,7 +739,7 @@ syslogdの詳細は `syslogd(8)`、DTraceの詳細は `dtrace(1)` を参照し�
 | `Login group` | 主グループ。通常は空欄で既定値を使います。 |
 | `Invite user into other groups?` | 追加するグループ。管理者権限を使うユーザーなら `wheel` を指定します。 |
 | `Login class` | 通常は既定のままにします。 |
-| `Shell` | 一覧から対話シェルを選びます。[シェル](https://docs.freebsd.org/en/books/handbook/basics/#shells)も参照してください。 |
+| `Shell` | 一覧から対話シェルを選びます。[シェル](03-basics.md#shells)も参照してください。 |
 | `Home directory` | ホームディレクトリ。通常は既定で構いません。 |
 | `Home directory permissions` | ホームのアクセス権。通常は既定で構いません。 |
 | `Use password-based authentication?` | 通常は `yes` とし、ログイン時にパスワードを求めます。 |
@@ -755,7 +755,7 @@ syslogdの詳細は `syslogd(8)`、DTraceの詳細は `dtrace(1)` を参照し�
 
 ![一般ユーザーを作成する：bsdinstall-adduser3.png](https://raw.githubusercontent.com/freebsd/freebsd-doc/a39743a3b0535f4498735119317889ea2bdfeb28/documentation/static/images/books/handbook/bsdinstall/bsdinstall-adduser3.png)
 
-続けて作る場合は `Add another user?` に `yes`、終える場合は `no` を選びます。詳しくは[ユーザーとアカウント管理](https://docs.freebsd.org/en/books/handbook/basics/#users-synopsis)を参照してください。
+続けて作る場合は `Add another user?` に `yes`、終える場合は `no` を選びます。詳しくは[ユーザーとアカウント管理](03-basics.md#users-synopsis)を参照してください。
 
 <a id="bsdinstall-final-conf"></a>
 ### 最終確認と初回起動
@@ -783,7 +783,7 @@ syslogdの詳細は `syslogd(8)`、DTraceの詳細は `dtrace(1)` を参照し�
 
 さらに特殊な設定が必要なら `Live CD` でメディア側の環境へ入ります。完了していれば `Reboot` で新システムを起動します。インストールメディアを外さないと、再びメディアから起動することがあります。
 
-起動メッセージの後に `login:` が出たら、作成した一般ユーザーでログインします。rootでの常用は避け、管理操作が必要なときだけ[スーパーユーザー](https://docs.freebsd.org/en/books/handbook/basics/#users-superuser)になります。
+起動メッセージの後に `login:` が出たら、作成した一般ユーザーでログインします。rootでの常用は避け、管理操作が必要なときだけ[スーパーユーザー](03-basics.md#users-superuser)になります。
 
 コンソールで起動メッセージを遡るには `Scroll-Lock` を押し、`PgUp`・`PgDn`・矢印キーを使います。もう一度 `Scroll-Lock` で通常表示へ戻ります。起動後でも `less /var/run/dmesg.boot` で読め、`q` で終了できます。
 
@@ -829,7 +829,7 @@ Starting sshd.
 
 > **訳注:** この出力例にはRSA1・DSAなどの古い形式が含まれます。原文の表示例として保持したもので、現在の鍵形式・強度を指定する設定例ではありません。
 
-鍵の指紋とSSHは [OpenSSH](https://docs.freebsd.org/en/books/handbook/security/#openssh)を参照してください。グラフィカル環境は標準では入りません。[X Window System](https://docs.freebsd.org/en/books/handbook/x11/)で追加方法を説明します。
+鍵の指紋とSSHは [OpenSSH](15-security.md#openssh)を参照してください。グラフィカル環境は標準では入りません。[X Window System](05-x11.md)で追加方法を説明します。
 
 終了するときは、いきなり電源を切らず正しくシャットダウンします。`wheel` のユーザーなら `su` を実行してrootのパスワードを入力し、`shutdown -p now` を実行します。安全に終了し、対応ハードウェアなら電源も切れます。
 
@@ -846,7 +846,7 @@ Starting sshd.
 set hint.acpi.0.disabled="1"
 ```
 
-この設定は起動ごとにリセットされます。継続して使う場合は `/boot/loader.conf` に `hint.acpi.0.disabled="1"` を追加します。詳しくは[起動の仕組み](https://docs.freebsd.org/en/books/handbook/boot/#boot-synopsis)を参照してください。
+この設定は起動ごとにリセットされます。継続して使う場合は `/boot/loader.conf` に `hint.acpi.0.disabled="1"` を追加します。詳しくは[起動の仕組み](14-boot.md#boot-synopsis)を参照してください。
 
 <a id="using-live-cd"></a>
 ## Live CDで試す
