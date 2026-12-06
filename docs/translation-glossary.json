@@ -1,0 +1,28 @@
+{
+  "upstream_repository": "https://github.com/freebsd/freebsd-doc",
+  "upstream_commit": "a39743a3b0535f4498735119317889ea2bdfeb28",
+  "retrieved_at": "2026-12-07",
+  "scope": "FreeBSD Glossary (handbook/glossary.adoc) only; legacy TOC ID G; pinned to upstream commit a39743a3b0535f4498735119317889ea2bdfeb28",
+  "chapters": [
+    {
+      "id": "glossary",
+      "slug": "glossary",
+      "upstream_chapter_number": null,
+      "legacy_toc_id": "G",
+      "upstream_path": "documentation/content/en/books/handbook/glossary.adoc",
+      "source_path": "handbook/en/glossary/glossary.adoc.txt",
+      "translation_path": "handbook/ja/glossary.md",
+      "source_sha256": "9c2cea13066816a5923c7987f975cad9bcf5c5fc2198e6a8bfb91ab06c97c94d",
+      "status": "translated",
+      "reviewed_at": "2026-12-07",
+      "review": "Interpretive translation of all 133 glossary entries and 127 abbreviation cross-references in source order; 53 entries whose source body is {empty} carry the Japanese name only; the kms-glossary entry lacks a term line upstream and is annotated; the repository's working translation-term table is kept after the official glossary; third-party review not performed",
+      "counts": {
+        "anchors": 134,
+        "letter_sections": 20,
+        "abbreviations": 127,
+        "entries": 133,
+        "empty_in_source": 53
+      }
+    }
+  ]
+}

@@ -361,7 +361,7 @@ IPv6 アドレスの構造についての詳細は、[RFC4291](http://www.ietf.o
 <a id="config-dynamic-ip-v6"></a>
 ### 動的 IPv6 アドレスの設定
 
-[SLAAC](https://docs.freebsd.org/en/books/handbook/glossary/#slaac-glossary) を使用してインターフェースの IPv6 アドレスを動的に設定するには、次のコマンドを実行します。
+[SLAAC](glossary.md#slaac-glossary) を使用してインターフェースの IPv6 アドレスを動的に設定するには、次のコマンドを実行します。
 
 ```shell
 # sysrc ifconfig_em0_ipv6="inet6 accept_rtadv"
