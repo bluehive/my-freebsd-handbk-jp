@@ -158,14 +158,14 @@ FreeBSD jail のネットワークは、複数の方式で設定できます。
 
 jail は専用のネットワークスタックを持たず、ホストのスタックを共有します。
 スタックを共有することと、IP アドレスを共有することは同じではありません。
-一般的な構成では jail に専用の `ip4.addr`（必要なら `ip6.addr`）を割り当て、`jail(8)` がホストのインターフェイスにエイリアスとして追加します。
+一般的な構成では jail に専用の `ip4.addr`（必要なら `ip6.addr`）を割り当て、`jail(8)` がホストのインターフェースにエイリアスとして追加します。
 jail とホストは同じスタックを使いながら、別々のアドレスで応答します。
 `ip4 = inherit` を指定した場合には、ホストの IPv4 アドレス全体を継承し、ホスト自身のアドレスで応答します。
 
 **仮想ネットワーク（VNET）**
 
 VNET は、基本的なホストネットワーク方式より高度で柔軟な構成を提供します。
-jail ごとに独立したネットワークスタックを作成し、専用の IP アドレス、ルーティングテーブル、ネットワークインターフェイスを持たせます。
+jail ごとに独立したネットワークスタックを作成し、専用の IP アドレス、ルーティングテーブル、ネットワークインターフェースを持たせます。
 これによりネットワークの分離を強め、ネットワークに関しては別々の仮想マシンのように動作させることができます。
 
 **netgraph システム**
@@ -177,12 +177,12 @@ jail とホストの間、および jail 同士の間でトラフィックがど
 
 #### Jail の IP アドレスはどこから来るか
 
-スタックを共有する jail は、ホストのインターフェイス上のアドレスを使ってネットワークに接続します。
-`interface` は使用するインターフェイスを指定します。
+スタックを共有する jail は、ホストのインターフェース上のアドレスを使ってネットワークに接続します。
+`interface` は使用するインターフェースを指定します。
 `jail(8)` は、`ip4.addr` と `ip6.addr` に指定した各アドレスのエイリアスを jail の作成前に追加し、jail の削除後に取り除きます。
 ホスト側であらかじめアドレスを設定しておく必要はありません。
 
-アドレスごとにインターフェイスを指定することもできます。次の例では、アドレスと、それを割り当てるインターフェイスを1行で結び付けます。
+アドレスごとにインターフェースを指定することもできます。次の例では、アドレスと、それを割り当てるインターフェースを1行で結び付けます。
 
 ```text
 ip4.addr = "em0|192.168.1.151/24";
@@ -200,7 +200,7 @@ ip4.addr = "em0|192.168.1.151/24";
 <a id="loopback-addresses-shared-ip-Jails"></a>
 #### 共有 IP Jail におけるループバックアドレス
 
-共有スタック jail には、専用のループバックインターフェイスがありません。
+共有スタック jail には、専用のループバックインターフェースがありません。
 FreeBSD カーネルはこれを補います。非 VNET jail では、`127.0.0.1` または `::1` がその jail 自身のアドレスのいずれでもない場合、カーネルはループバックアドレスに対する `bind()` と `connect()` の両方を、その jail の最初の `ip4.addr` または `ip6.addr` に静かに書き換えます。
 この動作は `jail(8)` には文書化されていませんが、セキュリティ上の影響を伴うため重要です。
 
@@ -208,7 +208,7 @@ FreeBSD カーネルはこれを補います。非 VNET jail では、`127.0.0.1
 共有 IP jail では、`127.0.0.1` で待ち受けるよう指示されたデーモンは、実際には jail の最初のアドレスにバインドされます。これは多くの場合 LAN 側に面したアドレスであり、したがってネットワークから到達可能になります。
 
 標準的な対策は、jail にプライベートなループバックアドレスを割り当て、それを先頭にリストすることです。
-ホスト上に専用のループバックインターフェイスをクローン作成し、`127.0.0.0/8` の範囲（またはプライベートな RFC 1918 アドレス）のアドレスを割り当てます。
+ホスト上に専用のループバックインターフェースをクローン作成し、`127.0.0.0/8` の範囲（またはプライベートな RFC 1918 アドレス）のアドレスを割り当てます。
 
 ```sh
 # sysrc cloned_interfaces="lo1"
@@ -428,7 +428,7 @@ devfs_ruleset = 100;
 <a id="creating-classic-jail"></a>
 ### クラシック Jail の作成
 
-原則として jail に必要なのは、ホスト名、ルートディレクトリ、IP アドレス、ユーザーランドです。ユーザーランドは FreeBSD の公式ダウンロードサーバーから取得できます。
+原則として jail に必要なのは、ホスト名、ルートディレクトリ、IP アドレス、ユーザーランドです。ユーザーランドは FreeBSD の公式ダウンロードサーバから取得できます。
 
 次のコマンドでダウンロードします。
 
@@ -443,7 +443,7 @@ devfs_ruleset = 100;
 # tar -xf /usr/local/jails/media/{rel-latest}-RELEASE-base.txz -C /usr/local/jails/containers/classic --unlink
 ```
 
-タイムゾーンと DNS サーバーの設定ファイルをコピーします。
+タイムゾーンと DNS サーバの設定ファイルをコピーします。
 
 ```shell
 # cp /etc/resolv.conf /usr/local/jails/containers/classic/etc/resolv.conf
@@ -605,7 +605,7 @@ FreeBSD と OpenZFS の統合により、スナップショットから Thin Jai
 # tar -xf /usr/local/jails/media/{rel-latest}-RELEASE-base.txz -C /usr/local/jails/templates/{rel-latest}-RELEASE --unlink
 ```
 
-タイムゾーンと DNS サーバーの設定をコピーします。
+タイムゾーンと DNS サーバの設定をコピーします。
 
 ```shell
 # cp /etc/resolv.conf /usr/local/jails/templates/{rel-latest}-RELEASE/etc/resolv.conf
@@ -693,7 +693,7 @@ UFS の場合はディレクトリを作ります。
 # tar -xf /usr/local/jails/media/{rel-latest}-RELEASE-base.txz -C /usr/local/jails/templates/{rel-latest}-RELEASE-base --unlink
 ```
 
-タイムゾーンと DNS サーバーの設定をコピーします。
+タイムゾーンと DNS サーバの設定をコピーします。
 
 ```shell
 # cp /etc/resolv.conf /usr/local/jails/templates/{rel-latest}-RELEASE-base/etc/resolv.conf
@@ -1075,7 +1075,7 @@ Ubuntu 環境へ入ります。
 
 IPv6 では `ipv6_gateway_enable="YES"` と `net.inet6.ip6.forwarding=1` を使います。
 
-続いてホストの `pf(4)` で NAT を設定します。次の `/etc/pf.conf` は、`192.168.0.0/24` の jail から外部インターフェース `em0` 経由で通信できるようにし、ホストの TCP ポート 80 を jail 内の Web サーバーへ転送します。
+続いてホストの `pf(4)` で NAT を設定します。次の `/etc/pf.conf` は、`192.168.0.0/24` の jail から外部インターフェース `em0` 経由で通信できるようにし、ホストの TCP ポート 80 を jail 内の Web サーバへ転送します。
 
 ```text
 ext_if = "em0"
@@ -1172,7 +1172,7 @@ Service Jail は `rc.conf(5)`／`sysrc(8)` と `service(8)` だけで管理し�
 # jls -v
 ```
 
-`-h` は指定したパラメータの値の上に、フィールド名のヘッダーを表示します。
+`-h` は指定したパラメータの値の上に、フィールド名のヘッダを表示します。
 
 ```shell
 # jls -h jid name path
@@ -1669,11 +1669,11 @@ exec.poststart = "cpuset -l 0-3 -j classic";
 | `allow.mlock` | 無効 | `mlock(2)` による物理メモリのロックを許可する。 |
 | `allow.unprivileged_proc_debug` | 無効 | 非特権ユーザーが自身のプロセスにデバッグ機能を使える。 |
 | `allow.vmm` | 無効 | `vmm(4)` による `bhyve(8)` ゲストの実行を許可する。 |
-| `allow.nfsd` | 無効 | NFS サーバーの実行を許可する。 |
+| `allow.nfsd` | 無効 | NFS サーバの実行を許可する。 |
 
 制限緩和で何が公開されるかを検討します。`allow.raw_sockets` はパケットの偽装を、`allow.chflags` はホストが保護に使う immutable や append-only フラグの解除を可能にします。`allow.mount` はファイルシステムの名前空間を開放します。
 
-FreeBSD 14.0 のリリースノートでも紹介された jail 内 NFS サーバーには、`allow.nfsd`、VNET jail、ファイルシステムのマウントポイント自体を jail のルートとすること、`enforce_statfs` を `0` にしないことが必要です。
+FreeBSD 14.0 のリリースノートでも紹介された jail 内 NFS サーバには、`allow.nfsd`、VNET jail、ファイルシステムのマウントポイント自体を jail のルートとすること、`enforce_statfs` を `0` にしないことが必要です。
 
 <a id="system-v-ipc"></a>
 ### System V IPC

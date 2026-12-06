@@ -1,7 +1,7 @@
 <a id="freebsd-glossary"></a>
 # 用語集（FreeBSD Glossary）
 
-本ファイルは、[FreeBSD Handbook（英語）](https://docs.freebsd.org/en/books/handbook/)の「FreeBSD Glossary」を、[freebsd/freebsd-doc](https://github.com/freebsd/freebsd-doc) の固定コミット `a39743a3b0535f4498735119317889ea2bdfeb28`（`documentation/content/en/books/handbook/glossary.adoc`）に基づいて日本語へ意訳したものです。後半には、本リポジトリの訳語を揃えるための[訳語表](#glossary-translation-terms)を置いています。
+本ファイルは、[FreeBSD Handbook（英語）](https://docs.freebsd.org/en/books/handbook/)の「FreeBSD Glossary」を、[freebsd/freebsd-doc](https://github.com/freebsd/freebsd-doc) の固定コミット `a39743a3b0535f4498735119317889ea2bdfeb28`（`documentation/content/en/books/handbook/glossary.adoc`）に基づいて日本語へ意訳したものです。後半には、本リポジトリの訳語を揃えるための[訳語表](#glossary-translation-terms)と[表記統一ルール](#glossary-spelling-rules)を置いています。
 
 > **訳注**: 原文の AsciiDoc フロントマターおよび文書属性・共有ファイルの `include::` は翻訳対象外とし、本文のみを意訳しています。見出し語は原文の英語を残し、日本語名を併記しました。原文で説明が空欄（`{empty}`）の項目は、日本語名のみを示し、説明を補っていません。略語は各文字の節の冒頭に、正式名称の項目へのリンクとしてまとめています。
 
@@ -979,5 +979,39 @@ TCP/IP ネットワーク上でデータを交換するための、単純で信�
 | Quarterly / Latest | Quarterly / Latest | 四半期の安定運用向け／新しい版を追うブランチ |
 | pkgbase | pkgbase | FreeBSDのベースシステムをパッケージとして管理する方式 |
 | automatic package | automaticパッケージ | 他パッケージの依存先として自動導入されたもの |
+
+<a id="glossary-spelling-rules"></a>
+## 表記統一ルール
+
+カタカナ語の長音などの表記揺れは、統一前（2026-12-07時点の main）の `handbook/ja` 本文（コードブロック・インラインコード・URLを除く）で出現数が多いほうを採用しました。コード・コマンド出力・URL・HTMLタグ内は変更しません。
+
+| 採用 | 置き換えた表記 | 統一前の出現数（採用:置換対象） |
+|------|----------------|------|
+| インターフェース | インターフェイス | 132:26 |
+| サーバ | サーバー | 373:152 |
+| ユーザーランド | ユーザランド | 57:2 |
+| ユーザー | ユーザ | 693:6 |
+| コンピュータ | コンピューター | 75:11 |
+| ブラウザー | ブラウザ | 20:11 |
+| プリンター | プリンタ | 37:9 |
+| ドライバ | ドライバー | 88:39 |
+| パラメータ | パラメーター | 59:2 |
+| フォルダ | フォルダー | 10:3 |
+| エディタ | エディター | 28:7 |
+| ルータ | ルーター | 23:9 |
+| コントローラ | コントローラー | 11:1 |
+| マネージャー | マネージャ | 21:18 |
+| ヘッダ | ヘッダー | 12:8 |
+| フィルタ | フィルター | 26:19 |
+| レイヤー | レイヤ | 6:3 |
+| モニタ | モニター | 31:5 |
+| セクタ | セクター | 23:3 |
+| バッファ | バッファー | 17:1 |
+
+次は統一の対象外です。
+
+- 「基本システム」と「ベースシステム」: 既存の訳語表のとおり、文脈で使い分けます。
+- 「ブート環境」と「起動環境」: 「起動環境」の唯一の用例（`26-l10n.md` の「Xorgの起動環境」）は Boot Environment の意味ではないためです。
+- 「ユーザビリティ」などの別語。
 
 更新ルール: 章翻訳で迷ったらここに追記し、既存と衝突したら issue で決める。

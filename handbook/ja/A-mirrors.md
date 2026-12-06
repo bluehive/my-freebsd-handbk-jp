@@ -168,9 +168,9 @@ FreeBSD システムのソースコードリポジトリのコピーをクロー
 更新は変更されたファイルのみを転送するため、初回のチェックアウトよりもはるかに高速です。
 
 <a id="appendix-A-heading-07"></a>
-### Web ベースのリポジトリブラウザ
+### Web ベースのリポジトリブラウザー
 
-FreeBSD プロジェクトでは、Web ベースのリポジトリブラウザとして cgit を使用しています（[https://cgit.FreeBSD.org/](https://cgit.FreeBSD.org/)）。
+FreeBSD プロジェクトでは、Web ベースのリポジトリブラウザーとして cgit を使用しています（[https://cgit.FreeBSD.org/](https://cgit.FreeBSD.org/)）。
 
 <a id="appendix-A-heading-08"></a>
 ### 開発者向け情報
