@@ -37,7 +37,7 @@
 
 第1〜14・23〜24・26〜27章は `a39743a3b0535f4498735119317889ea2bdfeb28` に固定しました。これは将来の作業でも常に最新という意味ではありません。次の作業で使う基点を調べ、以前の固定版との関係を記録してください。
 
-第16章は例外で、元の上流コミットと取得日時が不明です。[jails-source.json](jails-source.json)にあるリポジトリ内の基点や原文追加日から、上流の来歴を推定しないでください。
+第16章（公式Chapter 17 Jails）は2026-12-07に同じ固定コミットへ再ピンしました（[translation-ch17.json](translation-ch17.json)）。旧スナップショットの取得日時は不明のままです。[jails-source.json](jails-source.json)にあるリポジトリ内の基点や原文追加日から、上流の来歴を推定しないでください。
 
 ## 意訳の方針
 
@@ -77,6 +77,7 @@ AsciiDocのコード区切りは四つ以上のドットやハイフンが使わ
 ```shell
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_handbook_translations.py --require-complete
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_jails_translation.py
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_ch17_translation.py --require-complete
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_ch23_ch24_translations.py --require-complete
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_ch19_ch20_translations.py --require-complete
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_ch26_ch27_translations.py --require-complete
