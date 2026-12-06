@@ -3,7 +3,7 @@
 
 本ファイルは、[FreeBSD Handbook（英語）](https://docs.freebsd.org/en/books/handbook/)の Chapter 35「Advanced Networking」（本リポジトリ既存目次では ID 34）を、[freebsd/freebsd-doc](https://github.com/freebsd/freebsd-doc) の固定コミット `a39743a3b0535f4498735119317889ea2bdfeb28`（`documentation/content/en/books/handbook/advanced-networking/_index.adoc`）に基づいて日本語へ意訳したものです。
 
-> **訳注**: 原文の AsciiDoc フロントマターおよび共有ファイルの `include::` は翻訳対象外とし、本文の節のみを意訳しています。コマンド例・設定例・出力例は原文の記載どおりに保持しており、プロンプトの `#` は `root` 権限、`%` は一般ユーザー権限を示します。本リポジトリで未翻訳の章（`network` など）への相互参照は、公式 FreeBSD Handbook（英語版）の該当ページへリンクしています。
+> **訳注**: 原文の AsciiDoc フロントマターおよび共有ファイルの `include::` は翻訳対象外とし、本文の節のみを意訳しています。コマンド例・設定例・出力例は原文の記載どおりに保持しており、プロンプトの `#` は `root` 権限、`%` は一般ユーザー権限を示します。本リポジトリで和訳済みの章への相互参照はリポジトリ内の訳文へ、和訳のない部分（用語集など）への相互参照は、公式 FreeBSD Handbook（英語版）の該当ページへリンクしています。
 
 <a id="advanced-networking-synopsis"></a>
 ## 概要（Synopsis）
@@ -25,7 +25,7 @@
 
 * `/etc/rc` スクリプトの基本的な仕組みを理解していること
 * 基本的なネットワーク用語に馴染みがあること
-* FreeBSD における基本的なネットワーク設定を理解していること（[FreeBSD network](https://docs.freebsd.org/en/books/handbook/network/#network)）
+* FreeBSD における基本的なネットワーク設定を理解していること（[FreeBSD network](07-network.md#network)）
 * 新しい FreeBSD カーネルの構成・インストール方法を知っていること（[カーネルの構築（Kernel Configuration）](09-kernelconfig.md#kernelconfig)）
 * サードパーティ製ソフトウェアの追加インストール方法を知っていること（[パッケージとPorts（Packages and Ports）](04-ports.md#ports)）
 
@@ -267,7 +267,7 @@ FreeBSD の一般的な用途の 1 つに仮想サイトホスティング（vir
 FreeBSD は無線ネットワークへ接続するための複数の方式に対応しています。
 この節では、無線ネットワークに対する高度な認証の設定方法を説明します。
 
-無線ネットワークへの接続と基本的な認証については、Network 章の [Connection and Authentication to a Wireless Network](https://docs.freebsd.org/en/books/handbook/network/#wireless-authentication) を参照してください。
+無線ネットワークへの接続と基本的な認証については、Network 章の [Connection and Authentication to a Wireless Network](07-network.md#wireless-authentication) を参照してください。
 
 <a id="network-wireless-wpa-eap-tls"></a>
 ### EAP-TLS を用いた WPA（WPA with EAP-TLS）

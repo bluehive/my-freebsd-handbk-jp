@@ -8,7 +8,7 @@
 <a id="mail-synopsis"></a>
 ## 概要
 
-「電子メール」（一般にはメール／email と呼ばれます）は、今日もっとも広く使われている通信手段の 1 つです。本章では、FreeBSD 上でメールサーバーを運用するための基礎と、FreeBSD を使ってメールを送受信する基本的な方法を紹介します。この分野を網羅的に学びたい場合は、[参考文献（Bibliography）](https://docs.freebsd.org/en/books/handbook/bibliography/#bibliography)に挙げられている書籍を参照してください。
+「電子メール」（一般にはメール／email と呼ばれます）は、今日もっとも広く使われている通信手段の 1 つです。本章では、FreeBSD 上でメールサーバーを運用するための基礎と、FreeBSD を使ってメールを送受信する基本的な方法を紹介します。この分野を網羅的に学びたい場合は、[参考文献（Bibliography）](B-bibliography.md#bibliography)に挙げられている書籍を参照してください。
 
 本章では、次の内容を扱います。
 

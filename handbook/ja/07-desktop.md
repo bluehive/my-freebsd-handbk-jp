@@ -417,7 +417,7 @@ Mozilla系のコードを基にしたオープンソースのブラウザーで�
 # pkg install chromium
 ```
 
-実行ファイルは `/usr/local/bin/chrome` で、`/usr/local/bin/chromium` ではありません。原文は、使える検索エンジンに地域設定が影響すると説明しています。適切なロケールは[ローカライズ](https://docs.freebsd.org/en/books/handbook/l10n/#using-localization)を参照します。
+実行ファイルは `/usr/local/bin/chrome` で、`/usr/local/bin/chromium` ではありません。原文は、使える検索エンジンに地域設定が影響すると説明しています。適切なロケールは[ローカライズ](26-l10n.md#using-localization)を参照します。
 
 <a id="iridium"></a>
 ### Iridium

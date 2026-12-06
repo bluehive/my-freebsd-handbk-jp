@@ -1705,7 +1705,7 @@ LpWvSuhRMSQaYkJU72SodQc0FM5mqqNN42Vx+X4EutOfvQuRGlI=
 
 すべてのセキュリティ勧告では、次の形式が用いられています。
 
-* 各セキュリティ勧告は Security Officer の PGP 鍵で署名されています。Security Officer の公開鍵は [OpenPGP Keys](https://docs.freebsd.org/en/books/handbook/pgpkeys/#pgpkeys) で確認できます。
+* 各セキュリティ勧告は Security Officer の PGP 鍵で署名されています。Security Officer の公開鍵は [OpenPGP Keys](D-pgpkeys.md#pgpkeys) で確認できます。
 * セキュリティ勧告の名称は常に `FreeBSD-SA-`（FreeBSD Security Advisory の略）で始まり、2 桁の年号（`23:`）、その年の勧告番号（`07.`）、影響を受けるアプリケーションまたはサブシステム名（`bhyve`）が続きます。
 * `Topic` フィールドは脆弱性の概要を示します。
 * `Category` は影響を受けるシステムの部分を示し、`core`、`contrib`、`ports` のいずれかになります。`core` カテゴリは脆弱性が FreeBSD オペレーティングシステムのコアコンポーネントに影響することを意味します。`contrib` カテゴリは BIND など FreeBSD に同梱されているソフトウェアに影響することを意味します。`ports` カテゴリは Ports Collection を通じて提供されるソフトウェアに影響することを示します。

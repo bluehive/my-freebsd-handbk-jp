@@ -1346,7 +1346,7 @@ mypool               110K  47.0G    31K  /mnt/mypool
 <a id="zfs-zpool-import-geli"></a>
 #### GELIで暗号化したプールのimport
 
-インストーラの **Encrypt Disks** は、[ZFSネイティブ暗号化](#zfs-native-encryption)ではなく、[geli(8)によるパーティション暗号化](https://docs.freebsd.org/en/books/handbook/disks/#disks-encrypting-geli)を使います。インストール済みシステムではloaderがパスフレーズを求め、プロバイダを接続してからルートをマウントします。
+インストーラの **Encrypt Disks** は、[ZFSネイティブ暗号化](#zfs-native-encryption)ではなく、[geli(8)によるパーティション暗号化](21-disks.md#disks-encrypting-geli)を使います。インストール済みシステムではloaderがパスフレーズを求め、プロバイダを接続してからルートをマウントします。
 
 救出メディアや別ホストから使う場合は、ZFS自体がGELIを解錠するわけではありません。プール内の各暗号化パーティションへgeli attachを行ってからimportします。
 
@@ -2340,7 +2340,7 @@ TIME        SENT   SNAPSHOT mypool@replica1
 
 通常の非暗号化データセットのsendストリームを、そのままネットワークへ送ると、通信路で内容を読まれる危険があります。SSHへパイプすれば通信を暗号化できます。受信先での保存も暗号化したままにするには、[ZFSネイティブ暗号化](#zfs-native-encryption)と[raw送信](#zfs-encrypted-send)を使います。通信の保護と保存の保護は別の話です。
 
-自動化では、送受信ホスト間に鍵によるSSH認証を用意します。通常は強い権限が必要ですが、rootのSSHログインを開く代わりに、[権限委譲](#zfs-zfs-allow)で専用の一般ユーザーへ必要な操作を許可できます。SSH全般は[OpenSSH](https://docs.freebsd.org/en/books/handbook/security/#openssh)を参照してください。
+自動化では、送受信ホスト間に鍵によるSSH認証を用意します。通常は強い権限が必要ですが、rootのSSHログインを開く代わりに、[権限委譲](#zfs-zfs-allow)で専用の一般ユーザーへ必要な操作を許可できます。SSH全般は[OpenSSH](15-security.md#openssh)を参照してください。
 
 送信側でsendとsnapshotを許可する例です。
 

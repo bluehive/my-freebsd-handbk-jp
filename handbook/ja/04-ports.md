@@ -966,7 +966,7 @@ Packages・Portsのどちらで入れても、多くのアプリケーション�
 
 - **設定ファイル:** 通常は `/usr/local/etc`、数が多ければその下の専用ディレクトリにあります。`.sample` などのサンプルは、その拡張子を除いた名前へコピーしてから用途に合わせて編集します。
 - **文書:** `/usr/local/share/doc` とmanページを読み、設定を始める前に必要な手順を確認します。
-- **サービス:** 起動スクリプトは通常 `/usr/local/etc/rc.d` にあります。`/etc/rc.conf` で有効化してから起動します。[サービスの起動](https://docs.freebsd.org/en/books/handbook/config/#configtuning-starting-services)も参照してください。
+- **サービス:** 起動スクリプトは通常 `/usr/local/etc/rc.d` にあります。`/etc/rc.conf` で有効化してから起動します。[サービスの起動](13-config.md#configtuning-starting-services)も参照してください。
 - **シェルのキャッシュ:** csh系なら `rehash` でPATH内のコマンド一覧を更新します。
 - **導入ファイルの調査:** `pkg info` で、設定・文書・実行ファイルとして何が入ったか調べます。
 
