@@ -26,7 +26,7 @@ FreeBSD ユーザーコミュニティは充実した技術サポートを提供
 * [FreeBSD Status Reports](https://www.freebsd.org/status/) は 3 か月ごとに公開され、FreeBSD 開発の進捗状況を追跡できます。
 * r/freebsd には、[FreeBSD に特化した Reddit グループ](https://www.reddit.com/r/freebsd/)があります。
 * システム管理者向けの Stack Exchange サービスである [Super User](https://superuser.com/questions/tagged/freebsd) および [Server Fault](https://serverfault.com/questions/tagged/freebsd)。
-* [FreeBSD Discord サーバー](https://wiki.freebsd.org/Discord)は、コミュニケーションとコミュニティ形成のためのサービスです。FreeBSD コミュニティのメンバー同士が交流したり、サポートを受けたり提供したり、学習・貢献・共同作業を行ったり、FreeBSD に関する最新情報を把握したりできます。
+* [FreeBSD Discord サーバ](https://wiki.freebsd.org/Discord)は、コミュニケーションとコミュニティ形成のためのサービスです。FreeBSD コミュニティのメンバー同士が交流したり、サポートを受けたり提供したり、学習・貢献・共同作業を行ったり、FreeBSD に関する最新情報を把握したりできます。
 * [IRC チャネル](https://wiki.freebsd.org/IRC/Channels)は、広く実装され技術的に成熟した、オープン標準のテキストチャットです。
 
 <a id="eresources-mail"></a>

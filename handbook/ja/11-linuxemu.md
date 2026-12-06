@@ -297,7 +297,7 @@ libc.so.4 (DLL Jump 4.5pl26) -> libc.so.4.6.29
 <a id="chapter-11-heading-10"></a>
 ### ELFファイルをLinux用として識別させる
 
-カーネルはELFヘッダーのbrand、既知のインタープリターのパス、ELF notesなどでLinuxバイナリを識別します。原文は既定でbrandのないELFもLinuxとみなすと説明しています。
+カーネルはELFヘッダのbrand、既知のインタープリターのパス、ELF notesなどでLinuxバイナリを識別します。原文は既定でbrandのないELFもLinuxとみなすと説明しています。
 
 識別できない場合の例です。
 
@@ -345,7 +345,7 @@ order hosts, bind
 multi on
 ```
 
-hostsを先、DNSを後に使います。この互換側のファイルがない場合、ホストの `/etc/host.conf` を探してエラーになることがあります。DNSサーバーをresolv.confに設定していなければbindを除きます。これは原文の対象とするリゾルバー向けの説明で、ディストリビューション固有の名前解決設定とも照合します。
+hostsを先、DNSを後に使います。この互換側のファイルがない場合、ホストの `/etc/host.conf` を探してエラーになることがあります。DNSサーバをresolv.confに設定していなければbindを除きます。これは原文の対象とするリゾルバー向けの説明で、ディストリビューション固有の名前解決設定とも照合します。
 
 <a id="linuxemu-misc"></a>
 ### 実装の詳しい説明

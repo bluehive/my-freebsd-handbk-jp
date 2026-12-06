@@ -31,7 +31,7 @@ Handbook 第四版以降の主な変更点は次のとおりです。
 * [X Window System（X11）](05-x11.md#x11)を更新し、FreeBSD におけるグラフィックスの現状を反映しました。古い Intel ドライバや設定、Compiz への古い言及を削除し、KDE Plasma や GNOME などのデスクトップ環境が X11 に加えて Wayland にも対応したことから、それらの手順をデスクトップ環境の章へ移設しました。
 * [Wayland](06-wayland.md#wayland) の章を新設し、FreeBSD での Wayland のインストールと設定方法を追加しました。
 * [Network](07-network.md#network) の章を新設し、ホスト名・DNS・トラブルシューティングを含む有線／無線ネットワークの基本設定をまとめました。有線ネットワーク、無線、IPv6 の各節を移動・更新し、コマンド出力例の改善、`sysrc` の利用、AsciiDoc 記法の整理を行っています。
-* [デスクトップ環境（Desktop）](07-desktop.md#desktop)を更新し、KDE Plasma、GNOME、XFCE、MATE、Cinnamon、LXQt のインストール手順を刷新しました。また、Web ブラウザの選択肢を拡充し、開発ツール節を新設したほか、オフィススイート・文書ビューア・家計／財務関連の節を更新しました。
+* [デスクトップ環境（Desktop）](07-desktop.md#desktop)を更新し、KDE Plasma、GNOME、XFCE、MATE、Cinnamon、LXQt のインストール手順を刷新しました。また、Web ブラウザーの選択肢を拡充し、開発ツール節を新設したほか、オフィススイート・文書ビューア・家計／財務関連の節を更新しました。
 * [マルチメディア（Multimedia）](08-multimedia.md#multimedia)を改訂し、サウンド節の更新、サウンドミキサー・音声プレーヤー・動画プレーヤーの一覧表の新設、ヘッドホン自動切り替えの案内、会議・通話（conferencing and meetings）節の新設、イメージスキャナ節の改訂を行いました。
 * [Linuxバイナリ互換機能（Linuxemu）](11-linuxemu.md#linuxemu)を改善し、`debootstrap` を使って Debian/Ubuntu のベースシステムを構築する手順を更新しました。
 * [設定とチューニング（Config）](13-config.md#config-tuning)は内容を正確に表す章名へ改め、サービス管理、`cron` と `periodic`、`syslog`、電源管理、スワップの各節を更新しました。設定ファイルに関する項目を新設し、時代遅れとなっていたチューニング節は削除しました。
@@ -130,7 +130,7 @@ Handbook 第四版以降の主な変更点は次のとおりです。
 : Wayland ディスプレイサーバ全般と、特に FreeBSD 上での Wayland の利用方法を説明します。Wayfire、Hikari、Sway などの代表的なコンポジタについても触れます。
 
 *[デスクトップ環境とアプリケーション（Desktop Applications）](07-desktop.md#desktop)*
-: Web ブラウザやオフィススイートなど代表的なデスクトップアプリケーションを挙げ、FreeBSD へのインストール方法を説明します。
+: Web ブラウザーやオフィススイートなど代表的なデスクトップアプリケーションを挙げ、FreeBSD へのインストール方法を説明します。
 
 *[マルチメディア（Multimedia）](08-multimedia.md#multimedia)*
 : システムで音声や動画の再生を有効にする方法を示します。代表的な音声・動画アプリケーションの例も紹介します。
@@ -139,7 +139,7 @@ Handbook 第四版以降の主な変更点は次のとおりです。
 : 新しいカーネルを構成する必要性を説明し、カスタムカーネルの設定・構築・インストールの詳しい手順を提供します。
 
 *[印刷（Printing）](10-printing.md#printing)*
-: FreeBSD でのプリンタ管理について、バナーページ、印刷アカウンティング、初期設定などの情報を解説します。
+: FreeBSD でのプリンター管理について、バナーページ、印刷アカウンティング、初期設定などの情報を解説します。
 
 *[Linux®バイナリ互換機能（Linux® Binary Compatibility）](11-linuxemu.md#linuxemu)*
 : FreeBSD の Linux® 互換機能を説明します。Oracle® や Mathematica® など、多くの代表的な Linux® アプリケーションの詳しいインストール手順も提供します。

@@ -111,7 +111,7 @@ pkgのQuarterlyからLatestへ切り替える原文例です。
 <a id="kmod-repository"></a>
 ### カーネルモジュール用リポジトリ
 
-グラフィックスドライバーなどのカーネルモジュールにも、ビルド済みのリポジトリがあります。FreeBSD 14.3以降、プロジェクトは対応する各バージョン向けのモジュールを提供しています。設定がない場合は `/usr/local/etc/pkg/repos/kmods.conf` に次を記述します。
+グラフィックスドライバなどのカーネルモジュールにも、ビルド済みのリポジトリがあります。FreeBSD 14.3以降、プロジェクトは対応する各バージョン向けのモジュールを提供しています。設定がない場合は `/usr/local/etc/pkg/repos/kmods.conf` に次を記述します。
 
 ```text
 FreeBSD-kmods: {
@@ -627,7 +627,7 @@ FirefoxやGPGMEなどのportには、機能・セキュリティなどのビル�
 
 常時接続できない環境では、接続できる間に `make fetch` でdistfileを取得できます。`/usr/ports` 全体、`/usr/ports/net` などのカテゴリ、個別portのいずれでも実行できます。ただしカテゴリや個別portで実行した場合、別カテゴリの依存先までは取得しません。依存先も必要なら `make fetch-recursive` を使います。
 
-組織内のdistfileサーバーなど、取得元を上書きする場合の原文例です。本文は `MASTER_SITES` に言及し、コマンド例は `MASTER_SITE_OVERRIDE` を使っています。
+組織内のdistfileサーバなど、取得元を上書きする場合の原文例です。本文は `MASTER_SITES` に言及し、コマンド例は `MASTER_SITE_OVERRIDE` を使っています。
 
 ```shell
 # cd /usr/ports/directory
@@ -922,7 +922,7 @@ ports-mgmt/pkg
 # poudriere bulk -j 13amd64 -p local -z workstation -f 13amd64-local-workstation-pkglist
 ```
 
-実行中の `Ctrl+t` は進行状況を表示します。`/poudriere/logs/bulk/jailname` のログはWebサーバー経由で見ることもできます。完了後は作ったリポジトリから導入できます。詳細は `poudriere(8)` と [公式Wiki](https://github.com/freebsd/poudriere/wiki)を参照してください。
+実行中の `Ctrl+t` は進行状況を表示します。`/poudriere/logs/bulk/jailname` のログはWebサーバ経由で見ることもできます。完了後は作ったリポジトリから導入できます。詳細は `poudriere(8)` と [公式Wiki](https://github.com/freebsd/poudriere/wiki)を参照してください。
 
 <a id="chapter-04-heading-32"></a>
 ### クライアントから独自リポジトリを使う
