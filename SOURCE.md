@@ -30,6 +30,12 @@
 - **元の取得時の上流コミットと取得日時は記録がなく不明です。** ローカル追加コミットの日付を上流の取得日時として扱いません。最新の上流と完全一致することは未確認です。
 - 機械可読の照合情報: [docs/jails-source.json](docs/jails-source.json)。原文を更新する際は先に差分を確認し、翻訳を照合してからハッシュを更新します。
 
+### 2026-12-07 の再ピン（公式Chapter 17）
+
+- 他章と同じ固定コミット `a39743a3b0535f4498735119317889ea2bdfeb28` の `documentation/content/en/books/handbook/jails/_index.adoc`（blob `2d805fdaa2b387a0892d974a2a200f9e7607a3c5`、106666バイト）を、改変せず `handbook/en/ch17/17-jails.adoc.txt` に保存しました（SHA-256: `624e9aba02bce802756873510dabb503b081017eabcec74c346060d123a70688`）。固定上流ではJailsは公式Chapter 17（既存TOC ID 16）です。
+- 旧スナップショット `handbook/en/16-jails.adoc.txt` は、この上流ファイルのフロントマターと文書属性ヘッダを空行にし、末尾改行を除いたものと一致します。本文は1行も違いません。同じ本文は上流コミット `56ba04a704e911e7f8f87be271f31f1dedc8f793`（2026-07-12 "Handbook - Jails: Upgrade chapter"）で入り、固定コミットまで変わっていません。上流の内容照合による来歴で、ローカルコミットの日付から推定したものではありません。旧スナップショットを実際に取得した日時は引き続き不明です。
+- 本文が同一のため、訳文 `handbook/ja/16-jails.md` は変更していません。マニフェストは [docs/translation-ch17.json](docs/translation-ch17.json)、作業記録は [docs/translation-ch17.md](docs/translation-ch17.md) です。旧スナップショットと `docs/jails-source.json` は履歴として残しています。
+
 原文の説明に食い違いがある箇所は本文の訳注として区別しています。追加で参照した一次資料は [FreeBSD 15.0 jail(8)](https://github.com/freebsd/freebsd-src/blob/releng/15.0/usr.sbin/jail/jail.8)、[rctl(8)](https://github.com/freebsd/freebsd-src/blob/releng/15.0/usr.bin/rctl/rctl.8)、[OpenZFS zfs-promote(8)](https://openzfs.github.io/openzfs-docs/man/master/8/zfs-promote.8.html) です。全章を最新上流へ同期した記録ではありません。
 
 ## 第1〜14章の意訳用スナップショット

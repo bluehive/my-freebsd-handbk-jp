@@ -9,5 +9,13 @@
   "upstream_revision": null,
   "upstream_retrieved_at": null,
   "reviewed_at": "2026-11-04",
-  "note": "Upstream revision and acquisition date were not recorded for this snapshot; do not infer them from local commits. This manifest pins the repository snapshot used for proofreading, not a verified upstream revision."
+  "note": "Upstream revision and acquisition date were not recorded for this snapshot; do not infer them from local commits. This manifest pins the repository snapshot used for proofreading, not a verified upstream revision.",
+  "superseded_by": "docs/translation-ch17.json",
+  "upstream_body_match": {
+    "upstream_commit": "a39743a3b0535f4498735119317889ea2bdfeb28",
+    "upstream_blob": "2d805fdaa2b387a0892d974a2a200f9e7607a3c5",
+    "first_upstream_commit_with_body": "56ba04a704e911e7f8f87be271f31f1dedc8f793",
+    "checked_at": "2026-12-07",
+    "note": "Snapshot body equals the upstream file with the front matter and attribute header blanked and without the final newline; kept unchanged as history"
+  }
 }
