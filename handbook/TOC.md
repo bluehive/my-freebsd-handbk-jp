@@ -46,7 +46,7 @@
 | B | Bibliography（公式Appendix B） | [B-bibliography.md](ja/B-bibliography.md) | **自己校正済（意訳）** | 2026-11-20 原文5見出し・5アンカー・全25文献を照合。実機検証・第三者専門校閲は未実施 |
 | C | Resources on the Internet（公式Appendix C） | [C-eresources.md](ja/C-eresources.md) | **自己校正済（意訳）** | 2026-11-20 原文10見出し・11アンカーを照合。実機検証・第三者専門校閲は未実施 |
 | D | OpenPGP Keys（公式Appendix D） | [D-pgpkeys.md](ja/D-pgpkeys.md) | **自己校正済（意訳）** | 2026-11-20 原文6見出し・6アンカーを照合（共有includeの鍵本体は翻訳対象外）。実機検証・第三者専門校閲は未実施 |
-| G | Glossary | [glossary.md](ja/glossary.md) | ドラフト（種） | |
+| G | Glossary（公式 FreeBSD Glossary） | [glossary.md](ja/glossary.md) | **自己校正済（意訳）** | 2026-12-07 原文134アンカー・20文字節・133項目・127略語を照合（原文で説明が空欄の53項目は日本語名のみ）。後半に作業用の訳語表。第三者専門校閲は未実施 |
 
 ### おまけ（Handbook 本編外）
 

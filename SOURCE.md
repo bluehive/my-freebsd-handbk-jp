@@ -162,3 +162,7 @@
 ## 公式Chapter 18（OCI Containers）の意訳用スナップショット
 
 2026-11-20に、公式Chapter 18 OCI Containers（`documentation/content/en/books/handbook/containers/_index.adoc`）を、`freebsd/freebsd-doc` の同じ固定コミット `a39743a3b0535f4498735119317889ea2bdfeb28` から取得しました。原文は `handbook/en/ch18/18-containers.adoc.txt`（41706バイト、SHA-256: `e666506444b45f33115e8a6de8fc65062ff38388eae3a9dc3cfe718bcb9baf5e`）、出典・進捗は [マニフェスト](docs/translation-ch18.json)と[作業記録](docs/translation-ch18.md)に保存しています。既存TOCのID 17に対応し、訳文パスは既存の `handbook/ja/17-containers.md` を維持しています。旧スナップショット `handbook/en/17-containers.adoc.txt` は履歴として未変更のまま保持しています。
+
+## 公式 FreeBSD Glossary（用語集）の意訳用スナップショット
+
+2026-12-07に、公式Handbookの FreeBSD Glossary（`documentation/content/en/books/handbook/glossary.adoc`）を、`freebsd/freebsd-doc` の同じ固定コミット `a39743a3b0535f4498735119317889ea2bdfeb28` から取得しました。原文は `handbook/en/glossary/glossary.adoc.txt`（30125バイト、SHA-256: `9c2cea13066816a5923c7987f975cad9bcf5c5fc2198e6a8bfb91ab06c97c94d`）、出典・進捗は [マニフェスト](docs/translation-glossary.json)と[作業記録](docs/translation-glossary.md)に保存しています。既存TOCのID Gに対応し、訳文は既存の `handbook/ja/glossary.md` に統合しました（後半に作業用の訳語表を保持）。
