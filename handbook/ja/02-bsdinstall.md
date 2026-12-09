@@ -1,7 +1,7 @@
 <a id="bsdinstall"></a>
 # 第2章 FreeBSDのインストール
 
-> **状態:** 意訳ドラフト。原文の全節・手順・注意点を照合し、コマンドと画面例を保持しています。実機インストールは未検証です。
+> **状態:** 自己校正済（意訳）。原文の全節・手順・注意点を照合し、コマンドと画面例を保持しています。実機インストールは未検証です。
 > **原文:** [FreeBSD Handbook: Installing FreeBSD](https://docs.freebsd.org/en/books/handbook/bsdinstall/)
 > **照合版:** freebsd/freebsd-doc `a39743a3b0535f4498735119317889ea2bdfeb28`（2026-11-04取得）。[保存原文](../en/through-ch14/02-bsdinstall.adoc.txt)・[出典記録](../../docs/translation-through-ch14.json)
 > **著作権:** 原文 © The FreeBSD Documentation Project。日本語訳はリポジトリのBSD-2-Clauseに従います。

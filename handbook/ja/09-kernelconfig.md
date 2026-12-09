@@ -1,7 +1,7 @@
 <a id="kernelconfig"></a>
 # 第9章 FreeBSDカーネルの設定
 
-> **状態:** 意訳ドラフト。固定原文の全節・コマンド・設定例を照合しています。FreeBSD上でのビルド・起動・復旧試験は未実施です。
+> **状態:** 自己校正済（意訳）。固定原文の全節・コマンド・設定例を照合しています。FreeBSD上でのビルド・起動・復旧試験は未実施です。
 > **原文:** [Configuring the FreeBSD Kernel](https://docs.freebsd.org/en/books/handbook/kernelconfig/)
 > **照合版:** freebsd/freebsd-doc `a39743a3b0535f4498735119317889ea2bdfeb28`（2026-11-04取得）。[保存原文](../en/through-ch14/09-kernelconfig.adoc.txt)・[出典記録](../../docs/translation-through-ch14.json)
 > **章番号:** 本リポジトリでは第9章、固定上流では第10章です。

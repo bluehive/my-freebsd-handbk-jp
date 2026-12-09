@@ -1,7 +1,7 @@
 <a id="multimedia"></a>
 # 第8章 マルチメディア
 
-> **状態:** 意訳ドラフト。固定原文の全節・表・コード・画面例を照合しています。音声・カメラ・スキャナーの実機検証は未実施です。
+> **状態:** 自己校正済（意訳）。固定原文の全節・表・コード・画面例を照合しています。音声・カメラ・スキャナーの実機検証は未実施です。
 > **原文:** [Multimedia](https://docs.freebsd.org/en/books/handbook/multimedia/)
 > **照合版:** freebsd/freebsd-doc `a39743a3b0535f4498735119317889ea2bdfeb28`（2026-11-04取得）。[保存原文](../en/through-ch14/08-multimedia.adoc.txt)・[出典記録](../../docs/translation-through-ch14.json)
 > **章番号:** 本リポジトリでは第8章、固定上流では第9章です。
