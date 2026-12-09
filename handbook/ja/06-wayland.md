@@ -1,7 +1,7 @@
 <a id="wayland"></a>
 # 第6章 FreeBSDでWaylandを使う
 
-> **状態:** 意訳ドラフト。固定原文の全節・設定・出力例を照合しています。各コンポジターの実機検証は未実施です。
+> **状態:** 自己校正済（意訳）。固定原文の全節・設定・出力例を照合しています。各コンポジターの実機検証は未実施です。
 > **原文:** [Wayland on FreeBSD](https://docs.freebsd.org/en/books/handbook/wayland/)
 > **照合版:** freebsd/freebsd-doc `a39743a3b0535f4498735119317889ea2bdfeb28`（2026-11-04取得）。[保存原文](../en/through-ch14/06-wayland.adoc.txt)・[出典記録](../../docs/translation-through-ch14.json)
 > **著作権:** 原文 © The FreeBSD Documentation Project。日本語訳はリポジトリのBSD-2-Clauseに従います。

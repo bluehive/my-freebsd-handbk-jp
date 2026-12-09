@@ -1,7 +1,7 @@
 <a id="printing"></a>
 # 第10章 印刷
 
-> **状態:** 意訳ドラフト。固定原文の全節・表・コマンドとフィルタを照合しています。実機プリンターでの出力は未検証です。
+> **状態:** 自己校正済（意訳）。固定原文の全節・表・コマンドとフィルタを照合しています。実機プリンターでの出力は未検証です。
 > **原文:** [Printing](https://docs.freebsd.org/en/books/handbook/printing/)
 > **照合版:** freebsd/freebsd-doc `a39743a3b0535f4498735119317889ea2bdfeb28`（2026-11-04取得）。[保存原文](../en/through-ch14/10-printing.adoc.txt)・[出典記録](../../docs/translation-through-ch14.json)
 > **章番号:** 本リポジトリでは第10章、固定上流では第11章です。

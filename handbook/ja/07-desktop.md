@@ -1,7 +1,7 @@
 <a id="desktop"></a>
 # 第7章 デスクトップ環境とアプリケーション
 
-> **状態:** 意訳ドラフト。固定原文の全節・表・コマンドを照合しています。デスクトップの実機起動や各アプリの動作は未検証です。
+> **状態:** 自己校正済（意訳）。固定原文の全節・表・コマンドを照合しています。デスクトップの実機起動や各アプリの動作は未検証です。
 > **原文:** [Desktop Environments](https://docs.freebsd.org/en/books/handbook/desktop/)
 > **照合版:** freebsd/freebsd-doc `a39743a3b0535f4498735119317889ea2bdfeb28`（2026-11-04取得）。[保存原文](../en/through-ch14/07-desktop.adoc.txt)・[出典記録](../../docs/translation-through-ch14.json)
 > **章番号:** 本リポジトリの既存TOCでは第7章、固定した上流では第8章です。

@@ -285,7 +285,7 @@ service nginx start
 | 資源 | URL / パス |
 |------|------------|
 | Handbook Jails | https://docs.freebsd.org/en/books/handbook/jails/ |
-| 本リポ 16 章ドラフト | [16-jails.md](16-jails.md) |
+| 本リポ 第16章 Jails（自己校正済） | [16-jails.md](16-jails.md) |
 | rc-scripting 記事 | https://docs.freebsd.org/en/articles/rc-scripting/ |
 | `rc.conf(5)` / `rc(8)` / `sysrc(8)` | man ページ |
 | AppJail ephemeral | [extra-appjail-ephemeral.md](extra-appjail-ephemeral.md) |

@@ -1,7 +1,7 @@
 <a id="ports"></a>
 # 第4章 アプリケーションの導入：PackagesとPorts
 
-> **状態:** 意訳ドラフト。固定原文の全節とコード・出力例を照合しています。実機での導入・更新は未検証です。
+> **状態:** 自己校正済（意訳）。固定原文の全節とコード・出力例を照合しています。実機での導入・更新は未検証です。
 > **原文:** [Installing Applications: Packages and Ports](https://docs.freebsd.org/en/books/handbook/ports/)
 > **照合版:** freebsd/freebsd-doc `a39743a3b0535f4498735119317889ea2bdfeb28`（2026-11-04取得）。[保存原文](../en/through-ch14/04-ports.adoc.txt)・[出典記録](../../docs/translation-through-ch14.json)
 > **著作権:** 原文 © The FreeBSD Documentation Project。日本語訳はリポジトリのBSD-2-Clauseに従います。
