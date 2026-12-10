@@ -34,6 +34,15 @@ handbook/
   ja/                     ← 日本語 Markdown
 ```
 
+## 現在の翻訳状態
+
+2026-12-11 時点。[目次（handbook/TOC.md）](handbook/TOC.md)の状態列と、各章冒頭の状態表記にもとづく要約です。
+
+| 区分 | 状態 | 根拠 |
+|------|------|------|
+| 本編（Preface・各章・Appendix A〜D）と用語集（G） | **自己校正済** | TOC の本編・付録・G はすべて「自己校正済（意訳）」または第16章 Jails の「自己校正済」。実機検証・第三者専門校閲は未実施 |
+| おまけ X1（appjail-ephemeral(7)）・X2（Service Jails + rc / sysrc） | ドラフト | TOC のおまけ表 |
+
 ## 進捗ログ（新しいものが上）
 
 ### 2026-11-20 — 公式Chapter 18 OCI Containers（既存TOC ID 17）を意訳
@@ -216,13 +225,13 @@ handbook/
 - 共通設定・変数、起動停止フックと依存関係、devfs ルールセットの欠落訳を復元。
 - `host-configuration-directories` から `classic-jail` の直前まで、Markdown の見出し・コードフェンス・明示アンカー・リンクを整備。
 - 対象範囲のコードブロック10個が原文と一致（原文のコールアウト記号を除く）。範囲外の本文が不変であること、フェンスの対応と内部リンクの参照先を確認。
-- 第16章全体は引き続きドラフト。Thin Jail 節などの残りの校正、最新上流との差分確認、FreeBSD 実機検証は未実施。
+- 第16章全体は引き続きドラフト（当時の表記。2026-11-04 の全章照合で自己校正済に更新）。Thin Jail 節などの残りの校正、最新上流との差分確認、FreeBSD 実機検証は未実施。
 
 ### 2026-11-01 — 第16章のホスト設定を部分校正（Codex）
 
 - `handbook/en/16-jails.adoc.txt` と照合し、ホスト準備・jail の起動制御・ネットワーク方式・IP アドレス管理の欠落訳を復元。
 - 壊れていた `ysrc` を `sysrc` に復元し、ループバック・ホストサービス節まで Markdown の見出し、コードフェンス、アンカー、リンクを整備。
-- 対象は `host-configuration` から `host-configuration-directories` の直前まで。第16章全体は引き続きドラフト。
+- 対象は `host-configuration` から `host-configuration-directories` の直前まで。第16章全体は引き続きドラフト（当時の表記。2026-11-04 の全章照合で自己校正済に更新）。
 - 関連: [Issue #1](https://github.com/bluehive/my-freebsd-handbk-jp/issues/1)、[PR #2（進捗・検証・引き継ぎメモ）](https://github.com/bluehive/my-freebsd-handbk-jp/pull/2)。FreeBSD 実機での動作確認は未実施。
 
 
@@ -256,6 +265,8 @@ Handbook 本編外。jail データ分離・量産（[Issue #1](https://github.c
 | `handbook/ja/16-jails.md` | ドラフト |
 | `handbook/ja/17-containers.md` | ドラフト |
 | `handbook/en/03,15,16,17-*.adoc.txt` | 原文抜粋 |
+
+この表の「ドラフト」は当時の表記です。現在の状態は上の「現在の翻訳状態」を参照してください。
 
 DeepSeek (`deepseek-v4-flash`) 分割翻訳。**要校正**。関連: [Issue #1](https://github.com/bluehive/my-freebsd-handbk-jp/issues/1)
 
